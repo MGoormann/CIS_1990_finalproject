@@ -28,17 +28,15 @@ from statistics import mean
 
 from .cases import load_cases
 from .documents import load_document
+from .pricing import PRICE_SOURCE, cost_usd
 from .stats import paired_bootstrap_diff, paired_counts, percentile, wilson_interval
+from .trace import record_span, tracing
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "results"
 BOOTSTRAP_RESAMPLES = 10_000
 BOOTSTRAP_SEED = 0
 
-# List prices in USD per 1 million tokens, copied by hand from Google's pricing page.
-# Leave a model out if no price is known: the summary then says "unavailable".
-PRICES_USD_PER_MILLION: dict[str, dict[str, float]] = {}
-PRICE_SOURCE = ""  # e.g. "ai.google.dev/pricing, checked 2026-11-28"
 
 
 # ---------- the systems ----------------------------------------------------------------
@@ -86,11 +84,29 @@ def _git(*args: str) -> str:
         return "unavailable"
 
 
-def run_one(system_fn, case: dict) -> dict:
-    """Run one system on one case. Any failure is recorded instead of crashing the run."""
-    start = time.perf_counter()
+def run_one(system_fn, case: dict, trace_path: Path | None = None, system: str = "", repeat: int = 0) -> dict:
+    """Run one system on one case. Any failure is recorded instead of crashing the run.
+
+    If `trace_path` is given, every step is written there as a span (feature F7)."""
+    trace_id = f"{case['case_id']}:{system}:r{repeat}"
     record = {"recommendation": None, "any_invalid_quote": None, "model": None, "llm_calls": None,
-              "prompt_tokens": None, "output_tokens": None, "details": {}, "error": None}
+              "prompt_tokens": None, "output_tokens": None, "details": {}, "error": None,
+              "trace_id": trace_id if trace_path else None}
+    if trace_path is None:
+        _run_into(record, system_fn, case)
+    else:
+        with tracing(trace_path, trace_id, case_id=case["case_id"], system=system, repeat=repeat):
+            _run_into(record, system_fn, case)
+            record_span("result", input=None, output=record["recommendation"],
+                        latency_s=record["latency_s"], error=record["error"])
+    record["recommendation_ok"] = record["recommendation"] == case["expected_recommendation"]
+    record["quotes_ok"] = record["error"] is None and record["any_invalid_quote"] is False
+    record["passed"] = record["recommendation_ok"] and record["quotes_ok"]
+    return record
+
+
+def _run_into(record: dict, system_fn, case: dict) -> None:
+    start = time.perf_counter()
     try:
         penn = load_document(case["penn_doc"])
         rwth = load_document(case["rwth_doc"])
@@ -98,10 +114,6 @@ def run_one(system_fn, case: dict) -> dict:
     except Exception as error:
         record["error"] = f"{type(error).__name__}: {str(error)[:500]}"
     record["latency_s"] = round(time.perf_counter() - start, 3)  # includes retries and waits
-    record["recommendation_ok"] = record["recommendation"] == case["expected_recommendation"]
-    record["quotes_ok"] = record["error"] is None and record["any_invalid_quote"] is False
-    record["passed"] = record["recommendation_ok"] and record["quotes_ok"]
-    return record
 
 
 def run(split: str, systems: list[str], case_ids: list[str] | None, repeats: int, label: str,
@@ -141,7 +153,8 @@ def run(split: str, systems: list[str], case_ids: list[str] | None, repeats: int
                 for name in systems:
                     rec = {"run_id": run_id, "case_id": case["case_id"], "split": split, "system": name,
                            "repeat": r, "expected": case["expected_recommendation"],
-                           "label_type": case["label_type"], **run_one(table[name], case)}
+                           "label_type": case["label_type"],
+                           **run_one(table[name], case, run_dir / "traces.jsonl", name, r)}
                     records.append(rec)
                     f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                     f.flush()  # keep what is done even if the run stops halfway
@@ -160,10 +173,7 @@ def run(split: str, systems: list[str], case_ids: list[str] | None, repeats: int
 # ---------- summarizing ----------------------------------------------------------------
 
 def _cost(model: str, prompt_tokens: float, output_tokens: float) -> float | None:
-    price = PRICES_USD_PER_MILLION.get(model)
-    if not price:
-        return None
-    return (prompt_tokens * price["input"] + output_tokens * price["output"]) / 1_000_000
+    return cost_usd(model, prompt_tokens, output_tokens)
 
 
 def summarize(records: list[dict], systems: list[str], repeats: int) -> dict:

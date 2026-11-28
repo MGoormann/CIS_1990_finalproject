@@ -22,8 +22,15 @@ class QuoteTests(unittest.TestCase):
     def test_ellipsis_quote_rejected(self):
         self.assertFalse(quote_in_source("Students learn ... graph algorithms", SOURCE))
 
-    def test_case_matters(self):
-        self.assertFalse(quote_in_source("GRAPH ALGORITHMS", SOURCE))
+    def test_case_is_ignored(self):
+        # dev change 2026-11-28: the model capitalized the first word of a real quote
+        self.assertTrue(quote_in_source("GRAPH ALGORITHMS", SOURCE))
+        self.assertTrue(quote_in_source("The Course covers sorting", SOURCE))
+
+    def test_case_ignored_but_words_still_exact(self):
+        self.assertFalse(quote_in_source("graph algorithmic methods", SOURCE))  # reworded
+        self.assertFalse(quote_in_source("APPLICATIONS OF GRAPHS", SOURCE))  # invented
+        self.assertFalse(quote_in_source("Students LEARN dynamic programming", SOURCE))  # missing quotes/words
 
     def test_empty_quote_rejected(self):
         self.assertFalse(quote_in_source("   ", SOURCE))

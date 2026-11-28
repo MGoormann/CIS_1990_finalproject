@@ -1,0 +1,92 @@
+{
+  "systems": {
+    "agent": {
+      "n": 7,
+      "passes": 5,
+      "pass_rate": 0.7142857142857143,
+      "wilson_95": [
+        0.35893445183261935,
+        0.9177810759959433
+      ],
+      "recommendation_ok": 5,
+      "quotes_ok": 7,
+      "errors": 0,
+      "by_label_type": {
+        "real": {
+          "n": 3,
+          "passes": 1,
+          "wilson_95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "constructed": {
+          "n": 4,
+          "passes": 4,
+          "wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        }
+      },
+      "latency_mean_s": 2.5562857142857145,
+      "latency_p95_s": 3.1454,
+      "mean_llm_calls": 2,
+      "mean_prompt_tokens": 1544,
+      "mean_output_tokens": 775.5714285714286,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": null
+    },
+    "baseline": {
+      "n": 7,
+      "passes": 5,
+      "pass_rate": 0.7142857142857143,
+      "wilson_95": [
+        0.35893445183261935,
+        0.9177810759959433
+      ],
+      "recommendation_ok": 5,
+      "quotes_ok": 7,
+      "errors": 0,
+      "by_label_type": {
+        "real": {
+          "n": 3,
+          "passes": 1,
+          "wilson_95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "constructed": {
+          "n": 4,
+          "passes": 4,
+          "wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        }
+      },
+      "latency_mean_s": 1.0117142857142858,
+      "latency_p95_s": 1.1667,
+      "mean_llm_calls": 1,
+      "mean_prompt_tokens": 745.4285714285714,
+      "mean_output_tokens": 215.14285714285714,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": null
+    }
+  },
+  "repeats": 1,
+  "paired": {
+    "n": 7,
+    "both_pass": 5,
+    "agent_only_pass": 0,
+    "baseline_only_pass": 0,
+    "both_fail": 2,
+    "diff_agent_minus_baseline": 0.0,
+    "bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "verdict": "inconclusive (the interval includes 0)"
+  }
+}

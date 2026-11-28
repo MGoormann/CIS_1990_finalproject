@@ -47,7 +47,7 @@ def run_baseline(penn_text: str, rwth_text: str) -> BaselineResult:
         "from both documents.\n\n"
         "=== RWTH MODULE ===\n" + rwth_text + "\n\n=== PENN COURSE ===\n" + penn_text
     )
-    result = call_llm(prompt, system=SYSTEM, schema=BaselineAnswer)
+    result = call_llm(prompt, system=SYSTEM, schema=BaselineAnswer, step="llm:baseline")
     answer: BaselineAnswer = result.parsed
     rwth_ok = check_quotes(answer.rwth_quotes, rwth_text)
     penn_ok = check_quotes(answer.penn_quotes, penn_text)

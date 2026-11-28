@@ -27,5 +27,31 @@ case07 failed for both systems because of the free-tier quota, not because of th
      document, never from the outcome list. The report now notes how many extracted
      outcomes are not word for word.
 
-Status: both changes are tested offline (`tests/test_quotes_and_rule.py`); a new dev run
-is still needed to see their effect.
+Status: both changes are tested offline (`tests/test_quotes_and_rule.py`) and on dev
+(see the effect below).
+
+### Effect, checked on dev run `results/20261128T222027Z_dev_primary`
+
+- Agent 5/7 (before: 2/7), baseline 5/7. No errors, all quotes real.
+- case01 now passes (recognize); case06 now passes (no invented RWTH quotes); case07 passes
+  (it only failed before because of the quota).
+- Still failing for both systems: case02 (both say recognize, the real decision was reject;
+  the reason for that rejection may not be content) and case03 (both say partial, the real
+  decision was recognize).
+- Cost at list price (paid tier, $0.30 / $2.50 per 1M input/output tokens, checked
+  2026-11-28): agent about $0.0024 per task (1544 input, 776 output tokens), baseline about
+  $0.0008 per task (745 input, 215 output tokens). The price was entered after this run
+  started, so its summary file still says "unavailable"; later runs include it.
+
+## 2026-11-28: quote check ignores upper/lower case
+
+- Found with the new trace (feature F7): `results/run_case/20261128T222551Z_case01.jsonl`.
+  A rerun of case01 judged 5 outcomes (full, partial, full, partial, full). One Penn quote,
+  "Applications of correlations for engineering problems.", was rejected only because the
+  source has a lower-case "applications". That outcome was downgraded to unverified, so the
+  recommendation fell from recognize to partial and the case failed for an invented quote.
+- Change (`src/quotes.py`, `quote_in_source`): comparison ignores upper/lower case. All words
+  must still match exactly; reworded, shortened or invented quotes still fail (tests in
+  `tests/test_quotes_and_rule.py`).
+- The same rerun also showed run-to-run variation at temperature 0 (5 outcomes instead of 4),
+  which the repeat sample of the final evaluation will measure.

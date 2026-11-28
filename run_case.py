@@ -1,10 +1,18 @@
-"""Run the agent on one dev case:  python run_case.py <case-id>"""
+"""Run the agent on one case:  python run_case.py <case-id>
+
+Prints the report and writes a trace of every step to results/run_case/ (feature F7).
+"""
 
 import argparse
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
 from src.documents import load_case, load_document
 from src.pipeline import format_report, run_pipeline
+from src.trace import tracing
+
+TRACE_DIR = Path(__file__).resolve().parent / "results" / "run_case"
 
 
 def main() -> int:
@@ -13,7 +21,10 @@ def main() -> int:
     args = parser.parse_args()
 
     case = load_case(args.case_id)
-    report = run_pipeline(load_document(case["penn_doc"]), load_document(case["rwth_doc"]))
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    trace_path = TRACE_DIR / f"{stamp}_{args.case_id}.jsonl"
+    with tracing(trace_path, f"{args.case_id}:agent:run_case", case_id=args.case_id, system="agent", repeat=0):
+        report = run_pipeline(load_document(case["penn_doc"]), load_document(case["rwth_doc"]))
 
     print(format_report(report))
     print()
@@ -21,6 +32,8 @@ def main() -> int:
     recommendation_ok = report.recommendation == case["expected_recommendation"]
     quotes_ok = not report.any_invalid_quote
     print(f"Recommendation matches: {recommendation_ok}   All quotes real: {quotes_ok}")
+    print(f"Trace: {trace_path.relative_to(Path(__file__).resolve().parent)}")
+    print(f"       (inspect it with: python -m src.traces {trace_path.relative_to(Path(__file__).resolve().parent)} --show)")
     return 0 if recommendation_ok and quotes_ok else 1
 
 

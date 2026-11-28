@@ -3,8 +3,11 @@
 import re
 import shutil
 import subprocess
+import time
 from html.parser import HTMLParser
 from pathlib import Path
+
+from .trace import record_span
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCUMENTS_DIR = ROOT / "data" / "documents"
@@ -30,7 +33,22 @@ class _TextExtractor(HTMLParser):
 
 
 def load_document(relative_path: str) -> str:
-    """Read a saved document (txt, md, html or pdf) from data/documents/ as plain text."""
+    """Read a saved document (txt, md, html or pdf) from data/documents/ as plain text.
+
+    This is the agent's data tool, so every call is written to the active trace."""
+    start = time.perf_counter()
+    try:
+        text = _read_document(relative_path)
+    except Exception as error:
+        record_span("tool:load_document", input=relative_path, output=None,
+                    latency_s=round(time.perf_counter() - start, 4), error=f"{type(error).__name__}: {error}")
+        raise
+    record_span("tool:load_document", input=relative_path, output=f"{len(text)} characters",
+                latency_s=round(time.perf_counter() - start, 4), error=None)
+    return text
+
+
+def _read_document(relative_path: str) -> str:
     path = DOCUMENTS_DIR / relative_path
     if not path.is_file():
         raise FileNotFoundError(f"Document not found: {path}")

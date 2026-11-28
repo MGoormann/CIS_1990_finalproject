@@ -70,7 +70,7 @@ def extract_outcomes(rwth_text: str) -> tuple[list[str], LLMResult]:
         "the content items instead. If it has neither, return an empty list.\n\n"
         "=== RWTH MODULE ===\n" + rwth_text
     )
-    result = call_llm(prompt, system=SYSTEM, schema=OutcomeList)
+    result = call_llm(prompt, system=SYSTEM, schema=OutcomeList, step="llm:extract_outcomes")
     return [o.strip() for o in result.parsed.outcomes if o.strip()], result
 
 
@@ -92,7 +92,7 @@ def judge_outcomes(
         "evidence, give an empty penn_quotes list.\n\n"
         "=== RWTH MODULE ===\n" + rwth_text + "\n\n=== PENN COURSE ===\n" + penn_text
     )
-    result = call_llm(prompt, system=SYSTEM, schema=JudgmentList)
+    result = call_llm(prompt, system=SYSTEM, schema=JudgmentList, step="llm:judge_outcomes")
     return result.parsed.judgments, result
 
 
