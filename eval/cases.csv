@@ -1,12 +1,12 @@
 case_id,split,penn_doc,rwth_doc,expected_recommendation,label_type,label_source,notes
 case01,dev,penn/MEAM3330.txt,rwth/Waerme_und_Stoffuebertragung_I.txt,recognize,real,Erfahrungsberichte 2026 (two reports),Recognized as Waerme- und Stoffuebertragung (I) for Maschinenbau B.Sc.
 case02,dev,penn/OIDD2210.txt,rwth/Quantitative_Methoden_der_Wirtschaftswissenschaften.txt,reject,real,Own SPUe Fall 2026 (not endorsed),Content overlaps strongly; the reason for the rejection may not be content
-case03,dev,penn/ESE3040.txt,rwth/Quantitative_Methoden_der_Wirtschaftswissenschaften.txt,recognize,real,Own SPUe Fall 2026 (approved 5 CP),
+case03,dev,penn/ESE3040.txt,rwth/Quantitative_Methoden_der_Wirtschaftswissenschaften.txt,recognize,real,Own SPUe Fall 2026 (approved 5 CP); also approved for another exchange student,
 case04,dev,penn/MGMT2230.txt,rwth/Regelungstechnik.txt,reject,constructed,clearly unrelated subjects,Business strategy vs control engineering
 case05,dev,penn/ECON2310.txt,rwth/Flugdynamik.txt,reject,constructed,clearly unrelated subjects,Econometrics vs flight dynamics
 case06,dev,penn/MEAM3330.txt,rwth/Einfuehrung_in_die_Empirische_Wirtschaftsforschung.txt,reject,constructed,clearly unrelated subjects,Heat transfer vs econometrics
 case07,dev,penn/STAT4700.txt,rwth/Elektromechanische_Antriebstechnik.txt,reject,constructed,clearly unrelated subjects,R data analysis vs mechanisms and drives
-case08,test,penn/ECON2310.txt,rwth/Einfuehrung_in_die_Empirische_Wirtschaftsforschung.txt,recognize,real,Own SPUe Fall 2026 (approved 5 CP),
+case08,test,penn/ECON2310.txt,rwth/Einfuehrung_in_die_Empirische_Wirtschaftsforschung.txt,recognize,real,Own SPUe Fall 2026 (approved 5 CP); also approved for another exchange student,
 case09,test,penn/STAT4700.txt,rwth/Einfuehrung_in_die_Empirische_Wirtschaftsforschung.txt,reject,real,Own SPUe Fall 2026 (not endorsed),
 case10,test,penn/MEAM5430.txt,rwth/Flugdynamik.txt,recognize,real,Erfahrungsberichte Spring 2026,Recognized as Flugdynamik for Maschinenbau B.Sc.
 case11,test,penn/MGMT2230.txt,rwth/Waerme_und_Stoffuebertragung_I.txt,reject,constructed,clearly unrelated subjects,
@@ -19,3 +19,15 @@ case17,test,penn/OIDD2210.txt,rwth/Waerme_und_Stoffuebertragung_I.txt,reject,con
 case18,test,penn/OIDD2210.txt,rwth/Elektromechanische_Antriebstechnik.txt,reject,constructed,clearly unrelated subjects,
 case19,test,penn/STAT4700.txt,rwth/Waerme_und_Stoffuebertragung_I.txt,reject,constructed,clearly unrelated subjects,
 case20,test,penn/ESE3040.txt,rwth/Flugdynamik.txt,reject,constructed,clearly unrelated subjects,
+case21,test,penn/MGMT2230.txt,rwth/Strategisches_Management.txt,recognize,real,Other RWTH exchange student (Wi-Ing Maschinenbau; reported to Willi Nov 2026); also Erfahrungsbericht WS21/22 (Wi-Ing Bau),Rejected for a Maschinenbau student in 2026 who has no Strategisches Management module
+case22,test,penn/CIS1100.txt,rwth/Informatik_im_Maschinenbau.txt,recognize,real,Other RWTH exchange student (Wi-Ing Maschinenbau; reported to Willi Nov 2026),Penn catalog text does not mention Python; the RWTH module is Python-based
+case23,test,penn/MKTG1010.txt,rwth/Marketing_and_Sales.txt,recognize,constructed,constructed: closely matching official texts (chosen by Willi; no real decision),"Both are intro marketing: strategy, instruments, quantitative decisions, ethics"
+case24,test,penn/OIDD2900.txt,rwth/Decision_Theory.txt,recognize,constructed,constructed: closely matching official texts (chosen by Willi; no real decision),Both cover judgment biases and rational decision-making
+case25,test,penn/OIDD2200.txt,rwth/Production_and_Logistics.txt,recognize,constructed,constructed: closely matching official texts (chosen by Willi; no real decision),"Forecasting, planning, inventory, scheduling; RWTH adds location and layout planning"
+case26,test,penn/MEAM2100.txt,rwth/Mechanik_II.txt,recognize,constructed,constructed: closely matching official texts (chosen by Willi; no real decision),"Stress, strain, elasticity, rods, shafts, beams; RWTH adds energy methods and buckling"
+case27,test,penn/STAT1110.txt,rwth/Statistik.txt,recognize,constructed,constructed: closely matching official texts (chosen by Willi; no real decision),"Probability, estimation, confidence intervals, tests; Penn text does not mention regression"
+case28,test,penn/MEAM3020.txt,rwth/Stroemungsmechanik_I.txt,recognize,constructed,constructed: closely matching official texts (chosen by Willi; no real decision),"Hydrostatics, Bernoulli, momentum, pipe flow; Penn is broader"
+case29,test,penn/MEAM5130.txt,rwth/Regelungstechnik.txt,recognize,constructed,constructed: closely matching official texts (chosen by Willi; no real decision),"Time and frequency response, Nyquist, Bode, state space. Real ESE 4210 -> Regelungstechnik was rejected (unclear reason)"
+case30,test,penn/MEAM5200.txt,rwth/Robotic_Systems.txt,recognize,constructed,constructed: closely matching official texts (chosen by Willi; no real decision),"Kinematics, actuators, sensors, control, path planning; RWTH adds grippers and a gripper project"
+case31,test,penn/MEAM2110.txt,rwth/Mechanik_III.txt,partial,constructed,constructed: clear but incomplete overlap (chosen by Willi; no real decision),"Shared: kinematics and rigid-body dynamics, energy and momentum. Missing at Penn: Lagrange equations, vibrations, spatial motion"
+case32,test,penn/ESE2150.txt,rwth/Grundlagen_der_Elektrotechnik.txt,partial,constructed,constructed: clear but incomplete overlap (chosen by Willi; no real decision),"Shared: DC/AC circuits, switching, semiconductors. Missing at Penn: magnetic fields, induction, electric machines, three-phase current"

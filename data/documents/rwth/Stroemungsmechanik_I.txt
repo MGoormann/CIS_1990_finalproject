@@ -1,0 +1,37 @@
+Strömungsmechanik I (4011408)
+
+Inhalt:
+1
+• Grundgleichung strömender Fluide
+• Lernziel ist das Verstehen der Erhaltungsgleichungen für Masse, Impuls und Energie, welche die Strömung in der Kontinuumsmechanik beschreiben.
+• Grundgleichungen strömender Fluide (Fortsetzung)
+• Hydrostatik
+• Ableitung der hydrostatischen Grundgleichung und Anwendung auf diverse Beispiele.
+• Kontinuitätsgleichung und Bernoulli Gleichung
+• Herleitung der Kontinuitätsgleichung und der Bernoulli Gleichung sowie deren Anwendung.
+• Kontinuitätsgleichung und Bernoulli Gleichung (Fortsetzung)
+• Impulssatz
+• Ableitung und Anwendung der Impulsgleichung. Der Student wird befähigt, die bestehenden Grundgleichungen auf bekannte Problemstellungen zu übertragen.
+• Impulssatz (Fortsetzung)
+• Anwendung der Impulsgleichung auf Strömungen mit Einbauten
+• Impulssatz (Fortsetzung)
+• Ableitung und Anwendung des Impulssatzes auf instationäre Strömungen
+• Laminare reibungsbehaftete Strömungen
+• Viskosität, viskose Strömungen, stationäre Strömungen zwischen parallelen Platten, Couette Strömung und stationäre Strömungen in Rohren mit Kreisquerschnitten werden diskutiert. Der Student ist in der Lage, komplizierte Rohrsysteme zu verstehen
+• Laminare reibungsbehaftete Strömungen (Fortsetzung)
+• Laminare reibungsbehaftete Strömungen (Fortsetzung)
+• Turbulente Rohrströmung
+• Turbulente Schubspannungen, Reibung und Widerstand werden erläutert. Der Student versteht den Unterschied zwischen laminaren und turbulenten Strömungen.
+• Turbulente Rohrströmung
+• Ableitung des logarithmischen Wandgesetzes
+• Turbulente Rohrströmung (Fortsetzung)
+• universelles Widerstandsgesetz
+• hydraulisch glatte bis technisch rauhe Rohre
+
+Lernziele:
+Fachbezogen:
+• Die Studenten beherrschen die Grundlagen der Strömungsmechanik dichtebeständiger und dichteveränderlicher Fluide und können diese mathematisch beschreiben.
+• Sie haben fundiertes Wissen über die zugrunde liegenden Ausgangsgleichungen und können die in der ingenieurwissenschaftlichen Praxis relevanten Strömungsformen - u.a. der laminaren und turbulenten Rohrströmung - auf dieser Basis diskutieren.
+• Sie kennen die Bezüge zu alltäglichen technischen Aufgabenstellungen.
+Nicht fachbezogen (z.B. Teamarbeit, Präsentation, Projektmanagement, etc.):
+• Die Teamarbeit wird in Kleingruppenübungen gefördert

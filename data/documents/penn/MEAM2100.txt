@@ -1,0 +1,9 @@
+MEAM 2100 Statics and Strength of Materials
+
+This course is primarily intended for students in mechanical engineering, but may also be of interest to students in materials science and other fields. It continues the treatment of statics of rigid bodies begun in MEAM 1100/PHYS 0150 and progresses to the treatment of deformable bodies and their response to loads. The concepts of stress, strain, and linearly elastic response are introduced and applied to the behavior of rods, shafts, beams and other mechanical components. The failure and design of mechanical components are discussed. Students should have either taken MATH 2400 in a previous semester or be taking it concurrently with this course.
+
+Fall
+
+Prerequisite: (MEAM 1100 OR PHYS 0150 OR PHYS 0170) AND MATH 2400 AND MEAM 2470
+
+1 Course Unit

@@ -1,0 +1,9 @@
+MEAM 2110 Engineering Mechanics: Dynamics
+
+This course introduces the basic concepts in kinematics and dynamics that are necessary to understand, analyze and design mechanisms and machines. These concepts are also fundamental to the modeling and analysis of human movement, biomechanics, animation of synthetic human models and robotics. The topics covered include: Particle dynamics using energy and momentum methods of analysis; Dynamics of systems of particles; Impact; Systems of variable mass; Kinematics and dynamics of rigid bodies in plane motion; Computer-aided dynamic simulation and animation.
+
+Spring
+
+Prerequisite: MEAM 2100 AND MATH 2400 AND (ENGR 1050 OR CIS 1100 OR CIS 1200) AND (MATH 2410 OR ENM 2510)
+
+1 Course Unit

@@ -1,0 +1,19 @@
+Decision Theory (8013176)
+
+Content:
+In a descriptive part of the course, typical errors in decision-making behaviour and possible biases in subjective assessments are first discussed. As a prescriptive answer to these rationality weaknesses, a decision-making process is presented that can be used to achieve reflected decision-making with high decision-making quality. This decision-making process is also practised by the participants by working on their own questions using the online training tool Entscheidungsnavi. The module also covers topics such as group decisions and debiasing in more detail.
+
+Learning outcomes:
+The students...
+(1) ...gain detailed insights into the findings of scientific decision theory. They learn about typical decision-making traps and estimation errors, can apply methods and instruments for rational decision-making and understand how a decision can be made in a reflective manner with the help of the head (analytics) and the gut (intuition).
+(2) ...reflect on their own decision-making behaviour, are able to critically classify decisions they have already made and are provided with ways and means of making future decisions of all kinds in a reflective manner, especially in their profession and career.
+(3) ...learn how to justify a decision to others and themselves.
+(4) ...are shown how external actors try to manipulate our thinking and decision-making behaviour through the deliberate presentation of information and how misinterpretations can be avoided.
+(5) ...gain insights into how the content of decision theory is currently implemented in practice, for example in management consultancy.
+(6) ...are given the opportunity to apply the methods taught to a (professional) decision-making problem of their own choice and to analyse it in detail in our web tool (Entscheidungsnavi). As part of this they..
+- ...carry out independent reflection processes and collect the necessary information.
+-...reflect on personal objectives and values.
+- ...are faced with the challenge of modelling their own decision-making situation free of distortions.
+- ...can discuss questions or hurdles with members of the chair team during consultation hours or workshops.
+-...evaluate the quality of their decision by critically reflecting on the strengths and weaknesses of the decision model.
+(7) ...understand that the ability to make reflective decisions can be practised in everyday life and adapted and transferred to various situations.

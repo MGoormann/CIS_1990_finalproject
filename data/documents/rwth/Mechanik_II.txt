@@ -1,0 +1,47 @@
+Mechanics II (4035027)
+
+Content:
+• Introduction to the mechanics of deformable bodies; the Cauchy stress
+• The stress vector
+• Uniaxial and plane stress states
+• The spatial stress state
+• The displacement state
+• The uniaxial stretch
+• The general strain state
+• Properties of the strain tensor
+• Experimental observations in tensile tests
+• Hooke's law
+• The generalised Hooke's law
+• General elastic materials
+• Thermal strains
+• Resistance hypotheses
+• Examples
+• Equilibrium conditions and equations of motion
+• Navier's equations
+• Structural theories
+• The bending of beams
+• Bending strain and bending stress
+• Second order area moments of inertia
+• Determination of the deflection curve of a straight beam
+• Statically undetermined supported beams
+• Shear stresses caused by shear forces
+• Thin, open sections; the shear center
+• Torsion of thin-walled tubes
+• Torsion of a circular cylinder
+• The deformation work
+• The Principle of Virtual Work
+• The theorem of Castigliano
+• The energy theorem of elastomechanics
+• Applications
+• Solving problems by energy methods
+• Stability of deformable bodies
+• Buckling problems
+
+Learning outcomes:
+With respect to the subject:
+After successful completion of this module the students should be able to solve the following problems:
+• Determination of stresses and strains in elastic structural elements
+• Deformation of elastic structural elements and structures (with a main focus on rods, beams, tubes, and trusses)
+• Determination of load limits
+• Application of energetical methods for the determination of forces and moments of forces in statically undetermined systems
+• Determination of buckling loads and assessment of the stability of simple structural elements

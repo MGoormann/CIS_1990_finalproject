@@ -1,0 +1,13 @@
+Statistics for Students of Business Administration and Engineering (1113569)
+
+Inhalt:
+In der Lehrveranstaltung werden die Grundlagen der Wahrscheinlichkeitsrechung und der schließenden Statistik vorgestellt.
+
+Lernziele:
+Nach erfolgreichem Absolvieren sollen die Studierenden
+• die Grundbegriffe der Wahrscheinlichkeitsrechnung kennen,
+• einen Überblick über die wichtigsten diskreten und stetigen Wahrscheinlichkeitsverteilungen (u.a. Binomial- und Normalverteilung) haben,
+• Zufallsvariablen zur modellhaften Beschreibung realer Größen verwenden und analysieren können,
+• Punkt- und Intervallschätzungen (Konfidenzintervalle) in grundlegenden Modellen anwenden können,
+• die Grundbegriffe der statistischen Testtheorie kennen und Hypothesentests ausführen können,
+• Regressionsanalysen durchführen können.

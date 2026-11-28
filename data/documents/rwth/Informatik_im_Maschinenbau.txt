@@ -1,0 +1,15 @@
+Informatik im Maschinenbau (4010974)
+
+Inhalt:
+Die Lehrveranstaltung Informatik im Maschinenbau vermittelt wesentliche Grundlagen der Informatik mit besonderem Augenmerk auf Fähigkeiten, die für die Lösung von Problemen in den Ingenieurswissenschaften relevant sind. Thematischer Schwerpunkt der Veranstaltung liegt auf dem Erlernen der Grundlagen des Programmierens und der modernen Programmiersprache Python. Ferner werden Einblicke in wesentliche Bereiche der Informatik wie Software Engineering, Algorithmen und Datenstrukturen, und Künstliche Intelligenz (KI) gegeben. Die Vorlesung wird begleitet durch Übungen, sowie Programmierprojekte.
+Die Themen der Lehrveranstaltung umfassen insbesondere:
+- Grundlagen der Programmierung (Python)
+- Objektorientierte Programmierung (Python)
+- Rechnerarchitektur
+- Techniken des Software Engineering
+- Algorithmen und Datenstrukturen
+- Einführung in Data Science und Künstliche Intelligenz
+
+Lernziele:
+Nach Besuch dieser Lehrveranstaltung kennen die Studierende die Konzepte der prozeduralen und objektorientierten Programmierung sowie des Software Engineering. Sie können eigenständig und im Team aus einer komplexen Problemstellung eine prozedurale oder objektorientierte Programmstruktur erstellen. Des Weiteren kennen die Studierenden wichtige Algorithmen und Datenstrukturen. Die Studierenden verstehen die grundlegenden Konzepte hinter den Begrif-fen Data Science und Künstlicher Intelligenz.
+Das erlangte theoretische Wissen können die Studierenden in der Programmiersprache Python praktisch umsetzen.

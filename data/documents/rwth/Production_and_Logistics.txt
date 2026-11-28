@@ -1,0 +1,12 @@
+Production and Logistics (8013778)
+
+Content:
+The course addresses practical, real-world problems as well as applied design and planning approaches for production and logistics processes across various industries, such as the automotive industry, food sector, chemical industry, mechanical engineering, and electronics manufacturing. The lecture covers a wide range of topics, from strategic issues such as site selection (e.g., Warehouse Location Problem), layout planning (e.g., Quadratic Assignment Problem), and project planning (e.g., network planning techniques), to tactical and operational topics such as sales planning (including forecasting methods), production program planning, inventory management, lot sizing and resource planning, and distribution planning. The focus is on the application of quantitative forecasting and optimization models and heuristics, which are presented in detail throughout the course. These include, in addition to the examples mentioned, two-stage transport and network models, robust facility location models, as well as line balancing and scheduling models. In the accompanying exercises, selected models are implemented using Python.
+
+Learning outcomes:
+After successful participation, students will have acquired the following skills and competencies:
+• Conveying a sound overview of key production management and logistics issues across various industries (automotive, food, chemical, etc.).
+• Ability to independently formulate and solve quantitative forecasting and optimization models (e.g., Forecasting, Warehouse Location Problem) and to apply and critically assess calculation methods and heuristics (e.g., ADD algorithm, pairwise exchange method).
+• Proficiency in essential methods for hierarchical planning in production management, including the design of locations, layouts, and process flows.
+• Understanding of fundamental programming techniques in Python to implement optimization models and analyze them for decision support (e.g., using optimization solvers).
+• Developing problem-solving skills for typical management tasks in production and logistics at strategic, tactical, and operational levels.

@@ -1,0 +1,11 @@
+MEAM 5130 Feedback Control Design and Analysis
+
+Basic methods for analysis and design of feedback control in systems. Applications to practical systems. Methods presented include time response analysis, frequency response analysis, root locus, Nyquist and Bode plots, and the state-space approach.
+
+Spring
+
+Also Offered As: ESE 5050
+
+Prerequisite: MEAM 3210 OR ESE 2100
+
+1 Course Unit

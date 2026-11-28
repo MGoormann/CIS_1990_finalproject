@@ -66,6 +66,29 @@ class RecommendationRuleTests(unittest.TestCase):
     def test_minority_unverified_counts_as_gap(self):
         self.assertEqual(decide_recommendation(["full", "full", "unverified"]), "partial")
 
+    # Points rule: full = 1, partial = 0.5, none = 0 (dev change of 2026-11-28)
+    def test_one_partial_among_full_is_recognize(self):
+        # case01 on dev: 3 full + 1 partial = 0.875 average
+        self.assertEqual(decide_recommendation(["full", "full", "partial", "full"]), "recognize")
+
+    def test_boundary_exactly_075_is_recognize(self):
+        self.assertEqual(decide_recommendation(["full", "partial"]), "recognize")
+
+    def test_high_average_but_one_uncovered_is_partial(self):
+        # 3 full + 1 none = 0.75 average, but one outcome has no coverage at all
+        self.assertEqual(decide_recommendation(["full", "full", "full", "none"]), "partial")
+
+    def test_only_partials_is_partial(self):
+        # case03 on dev: both outcomes partial = 0.5 average
+        self.assertEqual(decide_recommendation(["partial", "partial"]), "partial")
+
+    def test_low_average_is_reject(self):
+        # one partial + three none = 0.125 average
+        self.assertEqual(decide_recommendation(["partial", "none", "none", "none"]), "reject")
+
+    def test_boundary_exactly_025_is_partial(self):
+        self.assertEqual(decide_recommendation(["partial", "none"]), "partial")
+
 
 if __name__ == "__main__":
     unittest.main()

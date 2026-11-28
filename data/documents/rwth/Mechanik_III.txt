@@ -1,0 +1,43 @@
+Mechanics III (4035028)
+
+Content:
+• Description of motions
+• Cartesian coordinate system
+• Accompanying coordinate system
+• Cylindrical coordinates
+• Examples
+• Kinematics of rigid bodies
+• Motion degrees of freedom
+• Description of the motion of a rigid body
+• Coordinate transformation and relative motion
+• Special cases of spatial motions
+• Motion problems
+• The dynamical equilibrium via d'Alembert's Principle
+• The linear momentum
+• Applications of the principle of linear momentum
+• Work, energy, and power
+• The principle of the center of mass for a rigid body
+• The principle of angular momentum for a rigid body
+• The kinetic energy of a rigid body
+• The energy principle for a rigid body ;
+• Gyroscopic motion
+• The Principle of Virtual Work
+• Lagrange's equations ;
+• Method of Lagrange multipliers
+• Examples of application of Lagrange's equations of the second kind
+• Introduction to vibration theory
+• The harmonic vibration of simple oscillators
+• Excited vibrations
+• Damped vibrations
+• Forced vibrations
+• Vibrating systems with more degrees of freedom
+
+Learning outcomes:
+With respect to the subject:
+After successful completion of this module the students should be able to accomplish the following tasks:
+• Mathematical description of the motion of bodies
+• Solution of motion problems for material points
+• Computation of forces and moments of forces in dynamical systems by different methods
+• Computation of vibrations of simple or coupled harmonic oscillators
+• Computation of damped and excited vibrations of simple or coupled oscillating systems
+• Forced vibrations

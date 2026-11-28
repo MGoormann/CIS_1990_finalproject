@@ -1,0 +1,7 @@
+OIDD 2900 Decision Processes
+
+This course is an intensive introduction to various scientific perspectives on the processes through which people make decisions. Perspectives covered include cognitive psychology of human problem-solving, judgment and choice, theories of rational judgment and decision, and the mathematical theory of games. Much of the material is technically rigorous. Prior or current enrollment in STAT 1010 or the equivalent, although not required, is strongly recommended.
+
+Prerequisite: STAT 1010
+
+1 Course Unit

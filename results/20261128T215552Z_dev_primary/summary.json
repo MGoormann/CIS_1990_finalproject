@@ -1,0 +1,92 @@
+{
+  "systems": {
+    "agent": {
+      "n": 7,
+      "passes": 2,
+      "pass_rate": 0.2857142857142857,
+      "wilson_95": [
+        0.08221892400405678,
+        0.6410655481673808
+      ],
+      "recommendation_ok": 3,
+      "quotes_ok": 5,
+      "errors": 1,
+      "by_label_type": {
+        "real": {
+          "n": 3,
+          "passes": 0,
+          "wilson_95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "constructed": {
+          "n": 4,
+          "passes": 2,
+          "wilson_95": [
+            0.15003898915214947,
+            0.8499610108478506
+          ]
+        }
+      },
+      "latency_mean_s": 4.437428571428572,
+      "latency_p95_s": 10.1466,
+      "mean_llm_calls": 2,
+      "mean_prompt_tokens": 1373,
+      "mean_output_tokens": 631.3333333333334,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": null
+    },
+    "baseline": {
+      "n": 7,
+      "passes": 4,
+      "pass_rate": 0.5714285714285714,
+      "wilson_95": [
+        0.2504583645276572,
+        0.8417801447485302
+      ],
+      "recommendation_ok": 4,
+      "quotes_ok": 6,
+      "errors": 1,
+      "by_label_type": {
+        "real": {
+          "n": 3,
+          "passes": 1,
+          "wilson_95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "constructed": {
+          "n": 4,
+          "passes": 3,
+          "wilson_95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        }
+      },
+      "latency_mean_s": 1.5678571428571428,
+      "latency_p95_s": 3.9325000000000014,
+      "mean_llm_calls": 1,
+      "mean_prompt_tokens": 717,
+      "mean_output_tokens": 214.5,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": null
+    }
+  },
+  "repeats": 1,
+  "paired": {
+    "n": 7,
+    "both_pass": 2,
+    "agent_only_pass": 0,
+    "baseline_only_pass": 2,
+    "both_fail": 3,
+    "diff_agent_minus_baseline": -0.2857142857142857,
+    "bootstrap_95": [
+      -0.7142857142857143,
+      0.0
+    ],
+    "verdict": "inconclusive (the interval includes 0)"
+  }
+}

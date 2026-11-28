@@ -1,0 +1,22 @@
+Robotic Systems (4018563)
+
+Content:
+1st Lecture Introduction to Industrial Robots (History of Robotics, Definition of Robotics, World Robotic Market, Requirements and application scenario, Essential construction elements of an industry robot, Category of robotics, Robotic Companies and StartUps, Future smart and intelligent Robots)
+2nd Lecture Introduction to Advanced Robots (Advanced, Space, Food, Medical, Home Cleaning Robots, Mobile Manipulators, Intelligent Vehicles, World Robotic market: Service Robotics)
+3rd Lecture General Robot Structures (Joints and Motion, Degree of Freedom, Workspaces, Different Classifications)
+4th Lecture Structural Synthesis (Selection of robotic structures / quantitative optimization)
+5th Lecture Robot End-effector Technology (Types and function of different End-effector technologies)
+6th Lecture Gripper Technology (Characteristics of Objects, The Grasp, Gripper Mechanisms, Merit Indices, Design)
+7th Lecture Components of Robotic Systems (Gears)
+8th Lecture Components of Robotic Systems (Actuators)
+9th Lecture Components of Robotic Systems (Sensors and Vision Systems)
+10th Lecture Components of Robotic Systems (Control and Safety Architecture)
+11th Lecture Properties and Benchmarking (Performance evaluation)
+12th Lecture Mobile Manipulators (Types of Wheels, Kinematic Constrains, Robot Configuration Variables, Characterization of robot mobility, Wheeled Robot Structures)
+13th Lecture Control and Path Planning (Artificial Intelligence)
+
+Learning outcomes:
+Knowledge and understanding:
+The students have a profound comprehension of the fundamentals of robotic systems as well as the components used to build and run a robotic system. Thus, they are capable of comprehending, describing and analyzing robotic systems and components.
+Skills and competencies:
+The students got a brief overview about existing and future robotic systems. The students are capable of running through the development and implementation process of a mechatronic robotic gripper. They have the ability to analyse the kinematic structure of robots as well as grippers. Furthermore, they have the knowledge and the ability to launch and use general robotic components (stepper motor, sensors) and control (via microcontroller) the kinematic structures to complete it to a full mechatronic system. For the development of the gripper during the project, the students use general methods of structural synthesis and follow the development guidance for mechatronic systems (VDI 2206).

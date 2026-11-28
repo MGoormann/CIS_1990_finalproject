@@ -10,7 +10,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .llm import LLMResult, call_llm
-from .quotes import check_quotes
+from .quotes import check_quotes, quote_in_source
 
 SYSTEM = (
     "You compare a course from the University of Pennsylvania (Penn) with a module from "
@@ -63,9 +63,12 @@ class Report:
 
 def extract_outcomes(rwth_text: str) -> tuple[list[str], LLMResult]:
     prompt = (
-        "List the learning outcomes (competences, objectives) of the module below, one "
-        "short statement each, close to the original wording. If the document has no "
-        "learning outcomes, return an empty list.\n\n=== RWTH MODULE ===\n" + rwth_text
+        "List the learning outcomes (competences, objectives) of the module below. Copy "
+        "each one word for word from the document: do not shorten, reword or translate it. "
+        "You may split a long sentence into its parts, but each part must be an exact copy "
+        "of a piece of the text. If the document has no explicit learning outcomes, copy "
+        "the content items instead. If it has neither, return an empty list.\n\n"
+        "=== RWTH MODULE ===\n" + rwth_text
     )
     result = call_llm(prompt, system=SYSTEM, schema=OutcomeList)
     return [o.strip() for o in result.parsed.outcomes if o.strip()], result
@@ -84,7 +87,8 @@ def judge_outcomes(
         "comparable level, 'partial' if it is only touched on or the level differs, "
         "'none' if there is no evidence. Support 'full' or 'partial' with at least one "
         "quote from the Penn text, and quote the RWTH sentence the outcome comes from. "
-        "Quotes must be copied word for word from the documents. If there is no "
+        "Quotes must be copied word for word from the documents. Copy RWTH quotes from "
+        "the RWTH MODULE text below, never from the OUTCOMES list above. If there is no "
         "evidence, give an empty penn_quotes list.\n\n"
         "=== RWTH MODULE ===\n" + rwth_text + "\n\n=== PENN COURSE ===\n" + penn_text
     )
@@ -102,21 +106,30 @@ def align_judgments(n: int, judgments: list[OutcomeJudgment]) -> list[OutcomeJud
     return aligned
 
 
+POINTS = {"full": 1.0, "partial": 0.5, "none": 0.0, "unverified": 0.0}
+RECOGNIZE_AT = 0.75  # average points needed for "recognize" (and no outcome left uncovered)
+REJECT_BELOW = 0.25  # average points below which the answer is "reject"
+
+
 def decide_recommendation(verdicts: list[str]) -> str:
     """Fixed rule (not the model): turn per-outcome verdicts into one recommendation.
 
-    - no outcomes, or more than half unverified -> not_enough_information
-    - every outcome full -> recognize
-    - no outcome full or partial -> reject
-    - otherwise -> partial
+    Each outcome earns points: full = 1, partial = 0.5, none or unverified = 0.
+    - no outcomes, or more than half unverified       -> not_enough_information
+    - average >= 0.75 and no outcome without coverage -> recognize
+    - average < 0.25                                  -> reject
+    - otherwise                                       -> partial
+    (Changed on dev, 2026-11-28: before, "recognize" needed every outcome to be full.)
     """
     if not verdicts:
         return "not_enough_information"
     if sum(v == "unverified" for v in verdicts) * 2 > len(verdicts):
         return "not_enough_information"
-    if all(v == "full" for v in verdicts):
+    average = sum(POINTS[v] for v in verdicts) / len(verdicts)
+    uncovered = any(v in ("none", "unverified") for v in verdicts)
+    if average >= RECOGNIZE_AT and not uncovered:
         return "recognize"
-    if not any(v in ("full", "partial") for v in verdicts):
+    if average < REJECT_BELOW:
         return "reject"
     return "partial"
 
@@ -132,6 +145,9 @@ def run_pipeline(penn_text: str, rwth_text: str) -> Report:
     calls.append(call)
     if not outcomes:
         notes.append("No learning outcomes found in the RWTH document.")
+    reworded = sum(not quote_in_source(o, rwth_text) for o in outcomes)
+    if reworded:
+        notes.append(f"{reworded} of {len(outcomes)} extracted outcomes are not word for word from the RWTH text.")
 
     results: list[OutcomeResult] = []
     aligned: list[OutcomeJudgment | None] = []

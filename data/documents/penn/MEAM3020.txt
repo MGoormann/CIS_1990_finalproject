@@ -1,0 +1,9 @@
+MEAM 3020 Fluid Mechanics
+
+Physical properties; fluid statics; Bernoulli equation; fluid kinematics; conservation laws and finite control-volume analysis; conservation laws and differential analysis; inviscid flow; The Navier-Stokes equation and some exact solutions; similitude, dimensional analysis, and modeling; flow in pipes and channels; boundary layer theory; lift and drag.
+
+Fall
+
+Prerequisite: (MATH 2410 OR ENM 2510) AND (PHYS 0150 OR MEAM 1100 OR PHYS 0170)
+
+1 Course Unit
