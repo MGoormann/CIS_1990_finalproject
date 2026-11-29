@@ -33,6 +33,7 @@ SAFE_TO_REPEAT = {  # why repeating each action is safe
     "advocate": "it only asks the model a question and changes nothing",
     "critic": "it only asks the model a question and changes nothing",
 }
+JUDGE_STYLE = "compact"  # F7 fix: short judge answers ("full" = before the fix; "lean" was tried on dev and dropped)
 MIN_DOCUMENT_CHARS = 250  # shorter texts are treated as cut off
 SIDE_NAME = {"penn": "Penn course", "rwth": "RWTH module"}
 
@@ -225,7 +226,7 @@ def prepare(p: Planner, penn_doc: str, rwth_doc: str):
     return rwth, penn, outcomes, notes
 
 
-def run_planned_agent(penn_doc: str, rwth_doc: str) -> pipeline.Report:
+def run_planned_agent(penn_doc: str, rwth_doc: str, judge_style: str = JUDGE_STYLE) -> pipeline.Report:
     p = Planner()
     p.steps = initial_plan()
     p.write_plan("initial plan, written before the first tool call")
@@ -238,7 +239,7 @@ def run_planned_agent(penn_doc: str, rwth_doc: str) -> pipeline.Report:
     judge = p.step("5")
     try:
         judgments, call = with_retries(p, "judge_outcomes", "judge all outcomes",
-                                       lambda: pipeline.judge_outcomes(outcomes, rwth, penn, max_retries=0, batch="all"))
+                                       lambda: pipeline.judge_outcomes(outcomes, rwth, penn, max_retries=0, batch="all", style=judge_style))
         p.calls.append(call)
         aligned = pipeline.align_judgments(len(outcomes), judgments)
         judge.status = "done"
@@ -256,7 +257,7 @@ def run_planned_agent(penn_doc: str, rwth_doc: str) -> pipeline.Report:
             try:
                 judgments, call = with_retries(
                     p, "judge_outcomes", f"judge outcomes {a + 1}-{b}",
-                    lambda subset=subset: pipeline.judge_outcomes(subset, rwth, penn, max_retries=0, batch="part"))
+                    lambda subset=subset: pipeline.judge_outcomes(subset, rwth, penn, max_retries=0, batch="part", style=judge_style))
                 p.calls.append(call)
                 aligned += pipeline.align_judgments(len(subset), judgments)
                 step.status = "done"
@@ -265,6 +266,7 @@ def run_planned_agent(penn_doc: str, rwth_doc: str) -> pipeline.Report:
                 aligned += [None] * len(subset)
 
     # Step 6: check every quote in code and decide with the fixed rule
-    report = pipeline.build_report(outcomes, aligned, rwth, penn, p.calls, notes)
+    report = pipeline.build_report(outcomes, aligned, rwth, penn, p.calls, notes,
+                                   outcome_is_rwth_evidence=judge_style == "lean")
     p.step("6").status = "done"
     return _finish(p, report)

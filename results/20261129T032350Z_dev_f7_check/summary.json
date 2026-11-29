@@ -1,0 +1,277 @@
+{
+  "systems": {
+    "agent": {
+      "n": 7,
+      "passes": 4,
+      "pass_rate": 0.5714285714285714,
+      "wilson_95": [
+        0.2504583645276572,
+        0.8417801447485302
+      ],
+      "recommendation_ok": 4,
+      "quotes_ok": 7,
+      "errors": 0,
+      "by_label_type": {
+        "constructed": {
+          "n": 4,
+          "passes": 4,
+          "wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "real": {
+          "n": 3,
+          "passes": 0,
+          "wilson_95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        }
+      },
+      "latency_mean_s": 2.4252857142857143,
+      "latency_p95_s": 3.0918,
+      "mean_llm_calls": 2,
+      "mean_prompt_tokens": 1598.4285714285713,
+      "mean_output_tokens": 736.1428571428571,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.002319885714285714
+    },
+    "agent_before": {
+      "n": 7,
+      "passes": 4,
+      "pass_rate": 0.5714285714285714,
+      "wilson_95": [
+        0.2504583645276572,
+        0.8417801447485302
+      ],
+      "recommendation_ok": 4,
+      "quotes_ok": 7,
+      "errors": 0,
+      "by_label_type": {
+        "constructed": {
+          "n": 4,
+          "passes": 4,
+          "wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "real": {
+          "n": 3,
+          "passes": 0,
+          "wilson_95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        }
+      },
+      "latency_mean_s": 2.463142857142857,
+      "latency_p95_s": 3.1279,
+      "mean_llm_calls": 2,
+      "mean_prompt_tokens": 1544,
+      "mean_output_tokens": 771,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.0023907
+    }
+  },
+  "repeats": 3,
+  "pairs": [
+    {
+      "n": 7,
+      "first": "agent",
+      "second": "agent_before",
+      "both_pass": 4,
+      "agent_only_pass": 0,
+      "baseline_only_pass": 0,
+      "both_fail": 3,
+      "first_only_pass": 0,
+      "second_only_pass": 0,
+      "diff_first_minus_second": 0.0,
+      "diff_agent_minus_baseline": 0.0,
+      "bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "verdict": "inconclusive (the interval includes 0)"
+    }
+  ],
+  "paired": {
+    "n": 7,
+    "first": "agent",
+    "second": "agent_before",
+    "both_pass": 4,
+    "agent_only_pass": 0,
+    "baseline_only_pass": 0,
+    "both_fail": 3,
+    "first_only_pass": 0,
+    "second_only_pass": 0,
+    "diff_first_minus_second": 0.0,
+    "diff_agent_minus_baseline": 0.0,
+    "bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "verdict": "inconclusive (the interval includes 0)"
+  },
+  "repeat_variability": {
+    "agent": [
+      {
+        "case_id": "case01",
+        "recommendations": [
+          "partial",
+          "recognize",
+          "partial"
+        ],
+        "all_same": false,
+        "latency_min_s": 2.287,
+        "latency_max_s": 3.075
+      },
+      {
+        "case_id": "case02",
+        "recommendations": [
+          "recognize",
+          "recognize",
+          "recognize"
+        ],
+        "all_same": true,
+        "latency_min_s": 1.737,
+        "latency_max_s": 1.848
+      },
+      {
+        "case_id": "case03",
+        "recommendations": [
+          "partial",
+          "partial",
+          "partial"
+        ],
+        "all_same": true,
+        "latency_min_s": 1.772,
+        "latency_max_s": 1.87
+      },
+      {
+        "case_id": "case04",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 2.636,
+        "latency_max_s": 2.784
+      },
+      {
+        "case_id": "case05",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 1.81,
+        "latency_max_s": 1.889
+      },
+      {
+        "case_id": "case06",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 3.099,
+        "latency_max_s": 3.233
+      },
+      {
+        "case_id": "case07",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 2.793,
+        "latency_max_s": 2.877
+      }
+    ],
+    "agent_before": [
+      {
+        "case_id": "case01",
+        "recommendations": [
+          "partial",
+          "partial",
+          "recognize"
+        ],
+        "all_same": false,
+        "latency_min_s": 2.601,
+        "latency_max_s": 2.795
+      },
+      {
+        "case_id": "case02",
+        "recommendations": [
+          "recognize",
+          "recognize",
+          "recognize"
+        ],
+        "all_same": true,
+        "latency_min_s": 1.785,
+        "latency_max_s": 1.927
+      },
+      {
+        "case_id": "case03",
+        "recommendations": [
+          "partial",
+          "partial",
+          "partial"
+        ],
+        "all_same": true,
+        "latency_min_s": 1.816,
+        "latency_max_s": 1.889
+      },
+      {
+        "case_id": "case04",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 2.782,
+        "latency_max_s": 2.871
+      },
+      {
+        "case_id": "case05",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 1.873,
+        "latency_max_s": 2.159
+      },
+      {
+        "case_id": "case06",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 3.238,
+        "latency_max_s": 3.444
+      },
+      {
+        "case_id": "case07",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 2.699,
+        "latency_max_s": 2.938
+      }
+    ]
+  }
+}

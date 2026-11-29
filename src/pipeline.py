@@ -36,6 +36,17 @@ class JudgmentList(BaseModel):
     judgments: list[OutcomeJudgment]
 
 
+class LeanJudgment(BaseModel):  # F7 fix: no RWTH quotes (the outcome itself is the RWTH evidence)
+    outcome_number: int
+    verdict: Literal["full", "partial", "none"]
+    penn_quotes: list[str]
+    reasoning: str
+
+
+class LeanJudgmentList(BaseModel):
+    judgments: list[LeanJudgment]
+
+
 @dataclass
 class OutcomeResult:
     outcome: str
@@ -80,12 +91,27 @@ def extract_outcomes(rwth_text: str, max_retries: int = 1) -> tuple[list[str], L
     return [o.strip() for o in result.parsed.outcomes if o.strip()], result
 
 
+COMPACT_RULE = (
+    " Keep the answer short: reasoning is ONE sentence of at most 25 words; give at most 2 "
+    "quotes per side, each a short exact phrase (at most 25 words) that shows the evidence."
+)
+
+
 def judge_outcomes(
-    outcomes: list[str], rwth_text: str, penn_text: str, max_retries: int = 1, batch: str = "all"
+    outcomes: list[str], rwth_text: str, penn_text: str, max_retries: int = 1, batch: str = "all",
+    style: str = "full",
 ) -> tuple[list[OutcomeJudgment], LLMResult]:
     """Judge the given outcomes in one model call. Normally that is ALL outcomes; after a
-    failure the planning agent may judge them in smaller parts (batch="part")."""
+    failure the planning agent may judge them in smaller parts (batch="part").
+
+    style="compact" (first F7 try) asks for a one-sentence reasoning and at most 2 short quotes
+    per side, because the judge's long output was the main cost.
+    style="lean" (second F7 try, the final agent) also drops the RWTH quotes: the extracted
+    outcome is used as the RWTH evidence (build_report checks it against the RWTH text).
+    "full" is the version before the F7 fix."""
     numbered = "\n".join(f"{i}. {o}" for i, o in enumerate(outcomes, 1))
+    if style == "lean":
+        return _judge_lean(outcomes, numbered, rwth_text, penn_text, max_retries, batch)
     prompt = (
         "Does the Penn course cover each of these RWTH learning outcomes?\n\n"
         f"OUTCOMES:\n{numbered}\n\n"
@@ -96,12 +122,38 @@ def judge_outcomes(
         "quote from the Penn text, and quote the RWTH sentence the outcome comes from. "
         "Quotes must be copied word for word from the documents. Copy RWTH quotes from "
         "the RWTH MODULE text below, never from the OUTCOMES list above. If there is no "
-        "evidence, give an empty penn_quotes list.\n\n"
+        "evidence, give an empty penn_quotes list."
+        + (COMPACT_RULE if style == "compact" else "") + "\n\n"
         "=== RWTH MODULE ===\n" + rwth_text + "\n\n=== PENN COURSE ===\n" + penn_text
     )
     result = call_llm(prompt, system=SYSTEM, schema=JudgmentList, step="llm:judge_outcomes",
-                      max_retries=max_retries, fault_tags={"batch": batch, "n_outcomes": len(outcomes)})
+                      max_retries=max_retries,
+                      fault_tags={"batch": batch, "n_outcomes": len(outcomes), "style": style})
     return result.parsed.judgments, result
+
+
+def _judge_lean(outcomes, numbered, rwth_text, penn_text, max_retries, batch):
+    prompt = (
+        "Does the Penn course cover each of these RWTH learning outcomes?\n\n"
+        f"OUTCOMES:\n{numbered}\n\n"
+        "Give exactly one judgment per outcome and set outcome_number to its number. "
+        "Answer 'full' only if the Penn text clearly shows the same content at a "
+        "comparable level, 'partial' if it is only touched on or the level differs, "
+        "'none' if there is no evidence. Support 'full' or 'partial' with at least one "
+        "quote copied word for word from the PENN COURSE text; if there is no evidence, "
+        "give an empty penn_quotes list. Keep the answer short: reasoning is ONE sentence "
+        "of at most 25 words; give at most 2 Penn quotes, each a short exact phrase (at most "
+        "25 words) that shows the evidence.\n\n"
+        "=== RWTH MODULE ===\n" + rwth_text + "\n\n=== PENN COURSE ===\n" + penn_text
+    )
+    result = call_llm(prompt, system=SYSTEM, schema=LeanJudgmentList, step="llm:judge_outcomes",
+                      max_retries=max_retries,
+                      fault_tags={"batch": batch, "n_outcomes": len(outcomes), "style": "lean"})
+    judgments = [OutcomeJudgment(
+        outcome_number=j.outcome_number, verdict=j.verdict, penn_quotes=j.penn_quotes, reasoning=j.reasoning,
+        rwth_quotes=[outcomes[j.outcome_number - 1]] if 1 <= j.outcome_number <= len(outcomes) else [])
+        for j in result.parsed.judgments]
+    return judgments, result
 
 
 def align_judgments(n: int, judgments: list[OutcomeJudgment]) -> list[OutcomeJudgment | None]:
@@ -166,8 +218,12 @@ def run_pipeline(penn_text: str, rwth_text: str) -> Report:
 
 
 def build_report(outcomes: list[str], aligned: list[OutcomeJudgment | None], rwth_text: str,
-                 penn_text: str, calls: list[LLMResult], notes: list[str]) -> Report:
-    """Check every quote, apply the rule and assemble the report (shared by both agents)."""
+                 penn_text: str, calls: list[LLMResult], notes: list[str],
+                 outcome_is_rwth_evidence: bool = False) -> Report:
+    """Check every quote, apply the rule and assemble the report (shared by both agents).
+
+    With outcome_is_rwth_evidence (lean judge, F7 fix) the outcome text is the RWTH quote; an
+    outcome that is not word for word in the RWTH text is then "unverified", not just a note."""
     results: list[OutcomeResult] = []
     for outcome, judgment in zip(outcomes, aligned):
         if judgment is None:
@@ -180,6 +236,9 @@ def build_report(outcomes: list[str], aligned: list[OutcomeJudgment | None], rwt
         rwth_ok = check_quotes(judgment.rwth_quotes, rwth_text)
         penn_ok = check_quotes(judgment.penn_quotes, penn_text)
         verdict = judgment.verdict
+        if outcome_is_rwth_evidence and not quote_in_source(outcome, rwth_text):
+            verdict = "unverified"  # its RWTH evidence is not in the RWTH text
+            rwth_ok = []  # nothing was quoted from RWTH, so nothing counts as invented
         # Claiming coverage without at least one valid Penn quote is not accepted.
         if verdict in ("full", "partial") and not any(penn_ok):
             verdict = "unverified"

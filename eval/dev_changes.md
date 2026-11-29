@@ -81,3 +81,63 @@ Status: both changes are tested offline (`tests/test_quotes_and_rule.py`) and on
   further. The +14% difference on dev is inconclusive (bootstrap +0% to +43%) and mostly comes
   from the planning agent's own variation on case01. The real comparison is the frozen run on
   the 25 test cases.
+
+## 2026-11-29: F7 bottleneck fix - shorter judge answer (planned before the run)
+
+- Bottleneck found with the traces (`python -m src.traces results/20261129T024124Z_dev_f3_critic
+  --system agent --breakdown`): the judge step (`llm:judge_outcomes`) takes 74% of the
+  planning agent's cost and about two thirds of its model time (1.47 s mean vs 0.78 s for the
+  extraction). It writes about 600 output tokens per call, and output tokens cost about 8x
+  more than input tokens ($2.50 vs $0.30 per 1M). No thinking tokens are used.
+- Change (`src/pipeline.py`, `judge_outcomes(style="compact")`): the judge is told to give a
+  reasoning of at most one sentence (about 25 words) and at most 2 quotes per side, each short.
+  Quotes stay required, so the quote check and the recommendation rule are unchanged.
+  The old prompt stays available as `style="full"`; the runner system `agent_before` uses it,
+  so F7 can compare before and after on the test set.
+- Rule: checked on dev only. The fix is kept only if dev quality (pass count, valid quotes) is
+  not worse; otherwise it is dropped and F7 reports that.
+
+### Effect, checked on dev run `results/20261129T032350Z_dev_f7_check` (7 cases x 3 runs each)
+
+- Quality is the same: 13/21 passing runs for both versions, all quotes real in 21/21 runs
+  for both; primary runs 4/7 for both (the same 4 cases), same answer in all 3 repeats on 6/7
+  cases for both.
+- The gain is small: judge answer tokens 561 vs 607 on average (-8%), judge time 1.53 s vs
+  1.65 s (-7%), whole-task cost $0.00232 vs $0.00239 (-3%).
+- Why so small (seen in the traces): the judge still copies the whole RWTH sentence as its
+  RWTH quote, which repeats the outcome text the extraction step already copied word for word,
+  and the JSON structure itself costs tokens. The reasoning was already about one sentence.
+- Decision: the fix is kept (quality is not worse). Whether to try a second, stronger fix on
+  dev is left to the student.
+
+## 2026-11-29: F7 bottleneck fix, second try - judge no longer repeats the RWTH sentence (planned before the run)
+
+- Chosen by the student after the small effect of the first try.
+- Change (`src/pipeline.py`, `judge_outcomes(style="lean")`, now the final agent's style):
+  the judge returns only verdict, Penn quotes and a one-sentence reasoning per outcome (plus
+  the short-answer rule of the first try). It no longer returns RWTH quotes. Instead, the
+  extracted outcome itself is used as the RWTH evidence: it was copied word for word by the
+  extraction step and is checked against the RWTH text in code.
+- Grading consequence (so "all quotes are real" keeps its meaning): an outcome that is NOT
+  word for word in the RWTH text gets the verdict "unverified" (0 points) instead of only a
+  note. Before, such an outcome only produced a note.
+- Rule: dev only, 7 cases x 3 runs, compared with `agent_before` (the full judge). Kept only
+  if dev quality (passing runs, valid quotes) is not worse; otherwise the first, small fix
+  stays the final one.
+
+### Effect, checked on dev run `results/20261129T032749Z_dev_f7_lean` (7 cases x 3 runs each)
+
+- Much cheaper: judge answer tokens 355 vs 642 (-45%), judge time 1.17 s vs 1.68 s (-30%),
+  cost per task $0.00183 vs $0.00243 (-25%), task time 2.0 s vs 2.5 s (-21%).
+- But quality was slightly worse: 12/21 passing runs vs 14/21 for `agent_before`; quotes real
+  in 20/21 runs vs 21/21. Primary runs were equal (5/7 each, the same cases).
+  - case01 (an unstable case: the extraction gives 5 to 12 outcomes): failed 2 of 3 runs with
+    the lean judge vs 1 of 3 before. With 3 runs this cannot be told apart from chance.
+  - case06 run 1: the answer was right (reject), but one Penn quote was shortened into words
+    that are not in the source ("applications for engineering problems" instead of
+    "applications of correlations for engineering problems"), so the run fails. The instruction
+    to give "a short exact phrase" seems to invite shortened quotes.
+  - One outcome was "unverified" under the new stricter RWTH-evidence rule (case06 run 1).
+- Decision, by the rule written before the run ("kept only if dev quality is not worse"): the
+  lean judge is NOT used. The final agent keeps the first, small fix (style="compact");
+  the lean style stays in the code, documented, but unused. No further F7 tries.

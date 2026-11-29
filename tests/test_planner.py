@@ -155,6 +155,52 @@ class BadDataTests(PlannerTestCase):
         self.assertTrue(injector.acted_on_bad_data())
 
 
+class JudgeStyleTests(PlannerTestCase):
+    """F7 fix: the final agent asks for short judge answers; agent_before does not."""
+
+    def prompts(self, style):
+        seen = []
+        real = self.fake.generate_content
+
+        def spy(model, contents, config):
+            seen.append(contents)
+            return real(model, contents, config)
+
+        self.fake.generate_content = spy
+        report = run_planned_agent(PENN, RWTH, judge_style=style)
+        return report, [c for c in seen if "OUTCOMES:" in c]
+
+    def test_compact_rule_only_in_the_fixed_agent(self):
+        from src.pipeline import COMPACT_RULE
+        report, judge_prompts = self.prompts("compact")
+        self.assertTrue(all(COMPACT_RULE in c for c in judge_prompts))
+        self.assertEqual(report.recommendation, "recognize")
+        _, judge_prompts = self.prompts("full")
+        self.assertFalse(any(COMPACT_RULE in c for c in judge_prompts))
+
+    def test_final_agent_uses_the_compact_style(self):
+        self.assertEqual(planner.JUDGE_STYLE, "compact")  # "lean" was tried on dev and dropped
+
+    def test_lean_style_still_works(self):
+        report, judge_prompts = self.prompts("lean")
+        self.assertTrue(judge_prompts and all("RWTH quote" not in c and "rwth_quotes" not in c for c in judge_prompts))
+        self.assertEqual(report.recommendation, "recognize")
+        self.assertFalse(report.any_invalid_quote)  # the outcomes are the RWTH evidence and are real
+        self.assertTrue(all(r.rwth_quotes == [r.outcome] for r in report.outcomes))
+
+    def test_lean_reworded_outcome_is_unverified(self):
+        from src.pipeline import OutcomeJudgment, build_report
+        rwth = "The students can apply the energy balance to technical processes."
+        penn = "MEAM 2030 Thermodynamics covers energy balances."
+        outcomes = ["The students can apply the energy balance to technical processes.",
+                    "Students apply energy balances (reworded)"]
+        judgments = [OutcomeJudgment(outcome_number=i + 1, verdict="full", rwth_quotes=[o],
+                                     penn_quotes=["energy balances"], reasoning="r") for i, o in enumerate(outcomes)]
+        report = build_report(outcomes, judgments, rwth, penn, [], [], outcome_is_rwth_evidence=True)
+        self.assertEqual([r.verdict for r in report.outcomes], ["full", "unverified"])
+        self.assertFalse(report.any_invalid_quote)
+
+
 class CheckDocumentTests(unittest.TestCase):
     def test_all_real_documents_pass_the_check(self):
         # no false alarms on the documents we really use

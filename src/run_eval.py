@@ -57,6 +57,13 @@ def _agent(case: dict) -> dict:
     return _as_record(run_planned_agent(case["penn_doc"], case["rwth_doc"]))
 
 
+def _agent_before(case: dict) -> dict:
+    """The final agent BEFORE the F7 fix (long judge answers), for the F7 before/after comparison."""
+    from .planner import run_planned_agent
+
+    return _as_record(run_planned_agent(case["penn_doc"], case["rwth_doc"], judge_style="full"))
+
+
 def _agent_noplan(case: dict) -> dict:
     """The simple tool-calling agent without a plan (comparison for F4): loads once, one retry per model call."""
     from .pipeline import run_pipeline
@@ -91,8 +98,10 @@ def _fake_baseline(case: dict) -> dict:
             "prompt_tokens": 0, "output_tokens": 0, "details": {}}
 
 
-SYSTEMS = {"agent": _agent, "agent_noplan": _agent_noplan, "multiagent": _multiagent, "baseline": _baseline}
-FAKE_SYSTEMS = {"agent": _fake_agent, "agent_noplan": _fake_agent, "multiagent": _fake_agent, "baseline": _fake_baseline}
+SYSTEMS = {"agent": _agent, "agent_before": _agent_before, "agent_noplan": _agent_noplan,
+           "multiagent": _multiagent, "baseline": _baseline}
+FAKE_SYSTEMS = {"agent": _fake_agent, "agent_before": _fake_agent, "agent_noplan": _fake_agent,
+                "multiagent": _fake_agent, "baseline": _fake_baseline}
 
 
 # ---------- running --------------------------------------------------------------------
@@ -135,7 +144,7 @@ def _run_into(record: dict, system_fn, case: dict) -> None:
 
 
 def run(split: str, systems: list[str], case_ids: list[str] | None, repeats: int, label: str,
-        out_dir: Path, fake: bool) -> Path:
+        out_dir: Path, fake: bool, pairs: list[tuple[str, str]] | None = None) -> Path:
     cases = load_cases(split)
     if case_ids:
         missing = set(case_ids) - {c["case_id"] for c in cases}
@@ -154,7 +163,7 @@ def run(split: str, systems: list[str], case_ids: list[str] | None, repeats: int
 
     config = {
         "run_id": run_id, "started_utc": stamp, "split": split, "label": label, "fake": fake,
-        "systems": systems, "repeats": repeats, "case_ids": [c["case_id"] for c in cases],
+        "systems": systems, "pairs": pairs or systems[:2], "repeats": repeats, "case_ids": [c["case_id"] for c in cases],
         "git_commit": _git("rev-parse", "HEAD"), "git_uncommitted_changes": bool(_git("status", "--porcelain")),
         "model": os.environ.get("GEMINI_MODEL", DEFAULT_MODEL), "temperature": 0.0,
         "retry_policy": "1 retry per model call after 5 s; 90 s timeout per request",
@@ -179,7 +188,7 @@ def run(split: str, systems: list[str], case_ids: list[str] | None, repeats: int
                     status = "PASS" if rec["passed"] else ("ERROR" if rec["error"] else "fail")
                     print(f"{case['case_id']} r{r} {name:8s} -> {rec['recommendation']!s:24s} {status}  {rec['latency_s']:.1f}s")
 
-    summary = summarize(records, systems, repeats)
+    summary = summarize(records, systems, repeats, pairs)
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     (run_dir / "summary.md").write_text(format_summary(summary, config), encoding="utf-8")
     print()
@@ -194,7 +203,26 @@ def _cost(model: str, prompt_tokens: float, output_tokens: float) -> float | Non
     return cost_usd(model, prompt_tokens, output_tokens)
 
 
-def summarize(records: list[dict], systems: list[str], repeats: int) -> dict:
+def _pair(primary: list[dict], first: str, second: str) -> dict:
+    """Paired comparison of two systems on the cases both ran (handout Section 4.2, step 3)."""
+    by_case = {}
+    for r in primary:
+        by_case.setdefault(r["case_id"], {})[r["system"]] = r["passed"]
+    ids = sorted(c for c, v in by_case.items() if first in v and second in v)
+    a = [by_case[c][first] for c in ids]
+    b = [by_case[c][second] for c in ids]
+    obs, lo, hi = paired_bootstrap_diff(a, b, BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED)
+    verdict = "inconclusive (the interval includes 0)" if lo <= 0 <= hi else (
+        f"{first} better on this sample" if obs > 0 else f"{second} better on this sample")
+    counts = paired_counts(a, b)  # keys say "agent"/"baseline" = first/second system
+    return {"n": len(ids), "first": first, "second": second, **counts,
+            "first_only_pass": counts["agent_only_pass"], "second_only_pass": counts["baseline_only_pass"],
+            "diff_first_minus_second": obs, "diff_agent_minus_baseline": obs,
+            "bootstrap_95": [lo, hi], "verdict": verdict}
+
+
+def summarize(records: list[dict], systems: list[str], repeats: int,
+              pairs: list[tuple[str, str]] | None = None) -> dict:
     primary = [r for r in records if r["repeat"] == 0]
     out: dict = {"systems": {}, "repeats": repeats}
     for name in systems:
@@ -223,22 +251,10 @@ def summarize(records: list[dict], systems: list[str], repeats: int) -> dict:
             "mean_prompt_tokens": p_tok, "mean_output_tokens": o_tok,
             "model": model, "est_cost_per_task_usd": cost,
         }
-    if len(systems) >= 2:  # paired comparison of the first two systems (e.g. agent vs baseline)
-        first, second = systems[0], systems[1]
-        by_case = {}
-        for r in primary:
-            by_case.setdefault(r["case_id"], {})[r["system"]] = r["passed"]
-        ids = sorted(c for c, v in by_case.items() if first in v and second in v)
-        a = [by_case[c][first] for c in ids]
-        b = [by_case[c][second] for c in ids]
-        obs, lo, hi = paired_bootstrap_diff(a, b, BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED)
-        verdict = "inconclusive (the interval includes 0)" if lo <= 0 <= hi else (
-            f"{first} better on this sample" if obs > 0 else f"{second} better on this sample")
-        counts = paired_counts(a, b)  # keys say "agent"/"baseline" = first/second system
-        out["paired"] = {"n": len(ids), "first": first, "second": second, **counts,
-                         "first_only_pass": counts["agent_only_pass"], "second_only_pass": counts["baseline_only_pass"],
-                         "diff_first_minus_second": obs, "diff_agent_minus_baseline": obs,
-                         "bootstrap_95": [lo, hi], "verdict": verdict}
+    pairs = pairs or ([(systems[0], systems[1])] if len(systems) >= 2 else [])
+    out["pairs"] = [_pair(primary, a, b) for a, b in pairs]
+    if out["pairs"]:
+        out["paired"] = out["pairs"][0]  # the first pair (agent vs baseline), as before
     if repeats > 1:
         var = {}
         for name in systems:
@@ -276,8 +292,7 @@ def format_summary(s: dict, config: dict) -> str:
         cost = v["est_cost_per_task_usd"]
         lines.append(f"- {name}: by label type {', '.join(parts)}; est. cost per task: "
                      + (f"${cost:.5f} ({PRICE_SOURCE})" if cost is not None else "unavailable (no price entered)"))
-    if "paired" in s:
-        p = s["paired"]
+    for p in s.get("pairs") or ([s["paired"]] if "paired" in s else []):
         lo, hi = p["bootstrap_95"]
         lines += ["", f"Paired {p['first']} vs {p['second']} ({p['n']} cases): both pass {p['both_pass']}, "
                       f"{p['first']} only {p['first_only_pass']}, {p['second']} only {p['second_only_pass']}, "
@@ -301,6 +316,8 @@ def main() -> int:
     parser.add_argument("--label", default="", help="a name for this run, e.g. primary or repeats")
     parser.add_argument("--out", default=str(RESULTS_DIR))
     parser.add_argument("--fake", action="store_true", help="offline fake systems, no API calls")
+    parser.add_argument("--pairs", default="", help="paired comparisons, e.g. agent:baseline,multiagent:agent "
+                                                    "(default: the first two systems)")
     parser.add_argument("--confirm-test", action="store_true", help="required to run the held-out test split")
     args = parser.parse_args()
 
@@ -314,8 +331,12 @@ def main() -> int:
         print(f"Unknown systems: {sorted(unknown)}; choose from {sorted(SYSTEMS)}")
         return 2
     case_ids = [c.strip() for c in args.cases.split(",") if c.strip()] or None
+    pairs = [tuple(x.split(":")) for x in args.pairs.split(",") if x.strip()] or None
+    if pairs and any(len(pr) != 2 or not set(pr) <= set(systems) for pr in pairs):
+        print(f"Each pair must be two of the chosen systems {systems}, written a:b")
+        return 2
     label = args.label or ("repeats" if args.repeats > 1 else "primary")
-    run(args.split, systems, case_ids, args.repeats, label, Path(args.out), args.fake)
+    run(args.split, systems, case_ids, args.repeats, label, Path(args.out), args.fake, pairs)
     return 0
 
 

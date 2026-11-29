@@ -49,6 +49,17 @@ class SummarizeTests(unittest.TestCase):
         self.assertEqual(s["paired"]["both_pass"], 1)
         self.assertAlmostEqual(s["paired"]["diff_agent_minus_baseline"], 0.5)
 
+    def test_several_pairs(self):
+        def rec(cid, system, passed):
+            return {"case_id": cid, "system": system, "repeat": 0, "passed": passed, "recommendation_ok": passed,
+                    "quotes_ok": True, "error": None, "latency_s": 1.0, "llm_calls": 1, "prompt_tokens": 10,
+                    "output_tokens": 5, "model": "m", "label_type": "real", "recommendation": "reject"}
+        records = [rec("a", "agent", True), rec("a", "baseline", False), rec("a", "multiagent", False)]
+        s = summarize(records, ["agent", "baseline", "multiagent"], 1, [("agent", "baseline"), ("multiagent", "agent")])
+        self.assertEqual([(p["first"], p["second"]) for p in s["pairs"]], [("agent", "baseline"), ("multiagent", "agent")])
+        self.assertEqual(s["pairs"][1]["second_only_pass"], 1)
+        self.assertIs(s["paired"], s["pairs"][0])
+
 
 if __name__ == "__main__":
     unittest.main()
