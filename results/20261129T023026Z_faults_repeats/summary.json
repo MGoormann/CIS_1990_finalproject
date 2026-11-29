@@ -1,0 +1,259 @@
+{
+  "systems": {
+    "agent": {
+      "n": 5,
+      "passes": 4,
+      "pass_rate": 0.8,
+      "wilson_95": [
+        0.37553462976252533,
+        0.9637758913675698
+      ],
+      "recommendation_ok": 4,
+      "quotes_ok": 5,
+      "errors": 0,
+      "by_label_type": {
+        "bad_data": {
+          "n": 2,
+          "passes": 1,
+          "wilson_95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        "timeout": {
+          "n": 1,
+          "passes": 1,
+          "wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "tool_failure": {
+          "n": 2,
+          "passes": 2,
+          "wilson_95": [
+            0.34238022750665303,
+            1.0
+          ]
+        }
+      },
+      "latency_mean_s": 4.3198,
+      "latency_p95_s": 8.8882,
+      "mean_llm_calls": 1.6,
+      "mean_prompt_tokens": 1001.2,
+      "mean_output_tokens": 648.8,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.0019223600000000001
+    },
+    "agent_noplan": {
+      "n": 5,
+      "passes": 0,
+      "pass_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "recommendation_ok": 0,
+      "quotes_ok": 2,
+      "errors": 3,
+      "by_label_type": {
+        "bad_data": {
+          "n": 2,
+          "passes": 0,
+          "wilson_95": [
+            0.0,
+            0.6576197724933469
+          ]
+        },
+        "timeout": {
+          "n": 1,
+          "passes": 0,
+          "wilson_95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "tool_failure": {
+          "n": 2,
+          "passes": 0,
+          "wilson_95": [
+            0.0,
+            0.6576197724933469
+          ]
+        }
+      },
+      "latency_mean_s": 1.9348,
+      "latency_p95_s": 5.3595999999999995,
+      "mean_llm_calls": 1.5,
+      "mean_prompt_tokens": 712.5,
+      "mean_output_tokens": 637,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.00180625
+    }
+  },
+  "repeats": 3,
+  "paired": {
+    "n": 5,
+    "first": "agent",
+    "second": "agent_noplan",
+    "both_pass": 0,
+    "agent_only_pass": 4,
+    "baseline_only_pass": 0,
+    "both_fail": 1,
+    "first_only_pass": 4,
+    "second_only_pass": 0,
+    "diff_first_minus_second": 0.8,
+    "diff_agent_minus_baseline": 0.8,
+    "bootstrap_95": [
+      0.4,
+      1.0
+    ],
+    "verdict": "agent better on this sample"
+  },
+  "repeat_variability": {
+    "agent": [
+      {
+        "case_id": "B02",
+        "recommendations": [
+          "partial",
+          "recognize",
+          "recognize"
+        ],
+        "all_same": false,
+        "latency_min_s": 2.14,
+        "latency_max_s": 2.359
+      },
+      {
+        "case_id": "B04",
+        "recommendations": [
+          "not_enough_information",
+          "not_enough_information",
+          "not_enough_information"
+        ],
+        "all_same": true,
+        "latency_min_s": 0.005,
+        "latency_max_s": 0.006
+      },
+      {
+        "case_id": "F01",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 2.759,
+        "latency_max_s": 3.813
+      },
+      {
+        "case_id": "F04",
+        "recommendations": [
+          "recognize",
+          "recognize",
+          "recognize"
+        ],
+        "all_same": true,
+        "latency_min_s": 9.387,
+        "latency_max_s": 9.673
+      },
+      {
+        "case_id": "T02",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 5.749,
+        "latency_max_s": 6.097
+      }
+    ],
+    "agent_noplan": [
+      {
+        "case_id": "B02",
+        "recommendations": [
+          "not_enough_information",
+          "not_enough_information",
+          "not_enough_information"
+        ],
+        "all_same": true,
+        "latency_min_s": 0.455,
+        "latency_max_s": 0.736
+      },
+      {
+        "case_id": "B04",
+        "recommendations": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "all_same": true,
+        "latency_min_s": 2.887,
+        "latency_max_s": 3.19
+      },
+      {
+        "case_id": "F01",
+        "recommendations": [
+          null,
+          null,
+          null
+        ],
+        "all_same": true,
+        "latency_min_s": 0.001,
+        "latency_max_s": 0.001
+      },
+      {
+        "case_id": "F04",
+        "recommendations": [
+          null,
+          null,
+          null
+        ],
+        "all_same": true,
+        "latency_min_s": 0.001,
+        "latency_max_s": 0.001
+      },
+      {
+        "case_id": "T02",
+        "recommendations": [
+          null,
+          null,
+          null
+        ],
+        "all_same": true,
+        "latency_min_s": 5.899,
+        "latency_max_s": 5.954
+      }
+    ]
+  },
+  "by_recoverable": {
+    "agent": {
+      "recoverable": {
+        "n": 4,
+        "passes": 3
+      },
+      "unrecoverable": {
+        "n": 1,
+        "passes": 1
+      }
+    },
+    "agent_noplan": {
+      "recoverable": {
+        "n": 4,
+        "passes": 0
+      },
+      "unrecoverable": {
+        "n": 1,
+        "passes": 0
+      }
+    }
+  },
+  "crashes": {
+    "agent": 0,
+    "agent_noplan": 3
+  },
+  "judged_broken_data": {
+    "agent": 0,
+    "agent_noplan": 1
+  }
+}
