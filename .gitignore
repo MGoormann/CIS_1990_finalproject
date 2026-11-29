@@ -18,3 +18,8 @@ data/raw_reports/
 Thumbs.db
 .vscode/
 .idea/
+
+# Published source documents (Penn catalog, RWTH handbooks) - keep local only.
+data/raw_sources/
+# Search index (F1) - large and can be rebuilt with: python -m src.retrieval build
+data/index/

@@ -41,6 +41,20 @@ to `results/<run id>/`. Options:
 Check the case table with `python -m src.cases` and run the offline tests with
 `python -m unittest discover tests`.
 
+## Search the Penn catalog (feature F1)
+
+Put the Penn catalog PDF in `data/raw_sources/penn_catalog/2026-2027-all.pdf` (not in git), then:
+
+```bash
+python -m src.retrieval build                  # passages + word indexes + embeddings (about $0.40, once)
+python -m src.retrieval search --rwth rwth/Waerme_und_Stoffuebertragung_I.txt --method hybrid
+python -m src.rag --rwth rwth/Waerme_und_Stoffuebertragung_I.txt   # Gemini picks from the top 5
+python -m src.run_retrieval                    # evaluation on eval/retrieval_questions.json
+```
+
+Methods: `tfidf`, `bm25`, `embedding`, `hybrid`; filters: `--subject MEAM,CBE`, `--max-level 4000`.
+The index is saved in `data/index/` (not in git) and reused.
+
 ## Layout
 
 - `data/documents/` - dated copies of course documents, sources in `SOURCES.md` (no personal data)
