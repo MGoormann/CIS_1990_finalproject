@@ -23,3 +23,6 @@ Thumbs.db
 data/raw_sources/
 # Search index (F1) - large and can be rebuilt with: python -m src.retrieval build
 data/index/
+
+# Write-up drafts and material - kept local only
+writeup/

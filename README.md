@@ -95,7 +95,6 @@ embedding, hybrid; filters: `--subject MEAM,CBE`, `--max-level 4000`).
 - `data/documents/` - dated copies of course documents, sources in `data/documents/SOURCES.md`
 - `results/` - one folder per run: `config.json`, `results.jsonl`, `traces.jsonl`, `summary.md`
 - `tests/` - offline tests (no API calls)
-- `writeup/` - analysis material and the data/tool flow diagram
 
 ## Notes
 
