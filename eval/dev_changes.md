@@ -55,3 +55,29 @@ Status: both changes are tested offline (`tests/test_quotes_and_rule.py`) and on
   `tests/test_quotes_and_rule.py`).
 - The same rerun also showed run-to-run variation at temperature 0 (5 outcomes instead of 4),
   which the repeat sample of the final evaluation will measure.
+
+## 2026-11-29: F3 critic made stricter (one planned try, written down before the run)
+
+- Problem seen on dev run `results/20261129T023831Z_dev_f3`: the critic accepted the
+  advocate's claim on 13 of 14 board rows across the 7 dev cases, so advocate + critic
+  answered exactly like the single planning agent (5/7 each) at about 1.5x the cost.
+- Change (`src/multiagent.py`, `CRITIC_ROLE`): a general checklist instead of a free review.
+  Accept 'full' only if (1) EVERY part of the outcome (each method, skill, application named)
+  is shown in a Penn quote, (2) the Penn text teaches it at a comparable depth, not just
+  names the area, and (3) the quote is about this outcome, not a neighbouring topic. Also
+  object when a claim is too LOW (the evidence supports more).
+- Rule for this try: one change only, judged on the dev run that follows; if it does not
+  help, it is reverted or kept for honest reasons stated here, and not tuned further.
+  The test cases are not looked at.
+
+### Effect, checked on dev run `results/20261129T024124Z_dev_f3_critic`
+
+- Advocate + critic 5/7, planning agent 4/7 (the planning agent was not changed; it lost
+  case01 this time by giving partial: run-to-run variation, as seen before).
+- The stricter critic still objected on only 1 of 38 board rows (case01, outcome raised from
+  partial to full, which the advocate accepted). On case02 and case03 it accepted every claim
+  again, so the change did not fix the case it was aimed at.
+- Decision: the change is kept (it is general, nothing got worse) and the critic is NOT tuned
+  further. The +14% difference on dev is inconclusive (bootstrap +0% to +43%) and mostly comes
+  from the planning agent's own variation on case01. The real comparison is the frozen run on
+  the 25 test cases.

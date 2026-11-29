@@ -104,7 +104,7 @@ class FaultInjector:
         for e in self.log:
             if e["event"] in ("served_bad", "served_good"):
                 last[e["side"]] = e["event"]
-            if e["event"] == "llm_call" and e["step"] in ("llm:judge_outcomes", "llm:baseline"):
+            if e["event"] == "llm_call" and e["step"] in ("llm:judge_outcomes", "llm:baseline", "llm:advocate"):
                 if "served_bad" in last.values():
                     return True
         return False

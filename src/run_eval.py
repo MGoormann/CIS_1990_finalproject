@@ -64,6 +64,13 @@ def _agent_noplan(case: dict) -> dict:
     return _as_record(run_pipeline(load_document(case["penn_doc"]), load_document(case["rwth_doc"])))
 
 
+def _multiagent(case: dict) -> dict:
+    """Advocate + critic + controller (F3), with the planning agent's loading and checks."""
+    from .multiagent import run_multi_agent
+
+    return _as_record(run_multi_agent(case["penn_doc"], case["rwth_doc"]))
+
+
 def _baseline(case: dict) -> dict:
     from .baseline import run_baseline
 
@@ -84,8 +91,8 @@ def _fake_baseline(case: dict) -> dict:
             "prompt_tokens": 0, "output_tokens": 0, "details": {}}
 
 
-SYSTEMS = {"agent": _agent, "agent_noplan": _agent_noplan, "baseline": _baseline}
-FAKE_SYSTEMS = {"agent": _fake_agent, "agent_noplan": _fake_agent, "baseline": _fake_baseline}
+SYSTEMS = {"agent": _agent, "agent_noplan": _agent_noplan, "multiagent": _multiagent, "baseline": _baseline}
+FAKE_SYSTEMS = {"agent": _fake_agent, "agent_noplan": _fake_agent, "multiagent": _fake_agent, "baseline": _fake_baseline}
 
 
 # ---------- running --------------------------------------------------------------------

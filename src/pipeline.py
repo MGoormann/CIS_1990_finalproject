@@ -62,6 +62,8 @@ class Report:
     plan_versions: list[dict] = field(default_factory=list)  # F4: every version of the plan
     events: list[str] = field(default_factory=list)          # F4: retries, failures, replans
     missing: str = ""                                         # F4: what was missing, if the agent stopped
+    board: list[dict] = field(default_factory=list)           # F3: the shared advocate/critic board
+    rounds: int = 0                                           # F3: advocate/critic rounds used
 
 
 def extract_outcomes(rwth_text: str, max_retries: int = 1) -> tuple[list[str], LLMResult]:
@@ -228,6 +230,13 @@ def format_report(report: Report) -> str:
             lines.append(f"   {s['n']}. [{s['status']}] {s['description']}" + (f" - {s['note']}" if s["note"] else ""))
     for event in report.events:
         lines.append(f"EVENT: {event}")
+    if report.board:
+        lines.append("")
+        lines.append(f"BOARD (advocate vs critic, {report.rounds} round(s)):")
+        for b in report.board:
+            lines.append(f"   {b['n']}. advocate {b['advocate_verdict'] or '-'} | critic {b['critic_decision'] or '-'}"
+                         f"{' -> ' + b['critic_verdict'] if b['critic_decision'] == 'object' else ''}"
+                         f"{' | reply ' + b['reply'] if b['reply'] else ''} | final {b['final_verdict'] or '-'} ({b['decided_by']})")
     if report.missing:
         lines.append(f"MISSING: {report.missing}")
     lines.append("")

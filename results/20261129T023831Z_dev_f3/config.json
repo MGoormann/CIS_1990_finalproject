@@ -1,0 +1,34 @@
+{
+  "run_id": "20261129T023831Z_dev_f3",
+  "started_utc": "20261129T023831Z",
+  "split": "dev",
+  "label": "f3",
+  "fake": false,
+  "systems": [
+    "multiagent",
+    "agent"
+  ],
+  "repeats": 1,
+  "case_ids": [
+    "case01",
+    "case02",
+    "case03",
+    "case04",
+    "case05",
+    "case06",
+    "case07"
+  ],
+  "git_commit": "b4d8533f499295645f3f0244dd637d1142aee52c",
+  "git_uncommitted_changes": true,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "retry_policy": "1 retry per model call after 5 s; 90 s timeout per request",
+  "request_timeout_ms": 90000,
+  "latency_includes": "document loading, all model calls, retries and waits",
+  "python": "3.14.5",
+  "google_genai": "3.0.0",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 0
+  }
+}

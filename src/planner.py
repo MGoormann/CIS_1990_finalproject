@@ -30,6 +30,8 @@ SAFE_TO_REPEAT = {  # why repeating each action is safe
     "load_document": "it only reads a saved file",
     "extract_outcomes": "it only asks the model a question and changes nothing",
     "judge_outcomes": "it only asks the model a question and changes nothing",
+    "advocate": "it only asks the model a question and changes nothing",
+    "critic": "it only asks the model a question and changes nothing",
 }
 MIN_DOCUMENT_CHARS = 250  # shorter texts are treated as cut off
 SIDE_NAME = {"penn": "Penn course", "rwth": "RWTH module"}
@@ -157,10 +159,9 @@ def _finish(p: Planner, report: pipeline.Report, missing: str = "") -> pipeline.
     return report
 
 
-def run_planned_agent(penn_doc: str, rwth_doc: str) -> pipeline.Report:
-    p = Planner()
-    p.steps = initial_plan()
-    p.write_plan("initial plan, written before the first tool call")
+def prepare(p: Planner, penn_doc: str, rwth_doc: str):
+    """Steps 1-4 (shared with the multi-agent system of F3): load, check and extract.
+    Returns (rwth, penn, outcomes, notes), or a finished Report if the agent had to stop."""
     paths = {"rwth": rwth_doc, "penn": penn_doc}
     texts: dict[str, str] = {}
     used_backup: set[str] = set()
@@ -221,6 +222,17 @@ def run_planned_agent(penn_doc: str, rwth_doc: str) -> pipeline.Report:
     reworded = sum(not quote_in_source(o, rwth) for o in outcomes)
     if reworded:
         notes.append(f"{reworded} of {len(outcomes)} extracted outcomes are not word for word from the RWTH text.")
+    return rwth, penn, outcomes, notes
+
+
+def run_planned_agent(penn_doc: str, rwth_doc: str) -> pipeline.Report:
+    p = Planner()
+    p.steps = initial_plan()
+    p.write_plan("initial plan, written before the first tool call")
+    prepared = prepare(p, penn_doc, rwth_doc)
+    if isinstance(prepared, pipeline.Report):
+        return prepared
+    rwth, penn, outcomes, notes = prepared
 
     # Step 5: judge all outcomes in one call; if that keeps failing, replan into two smaller calls
     judge = p.step("5")

@@ -1,0 +1,97 @@
+{
+  "systems": {
+    "multiagent": {
+      "n": 7,
+      "passes": 5,
+      "pass_rate": 0.7142857142857143,
+      "wilson_95": [
+        0.35893445183261935,
+        0.9177810759959433
+      ],
+      "recommendation_ok": 5,
+      "quotes_ok": 7,
+      "errors": 0,
+      "by_label_type": {
+        "constructed": {
+          "n": 4,
+          "passes": 4,
+          "wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "real": {
+          "n": 3,
+          "passes": 1,
+          "wilson_95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        }
+      },
+      "latency_mean_s": 3.411142857142857,
+      "latency_p95_s": 4.7785,
+      "mean_llm_calls": 3.142857142857143,
+      "mean_prompt_tokens": 3004.5714285714284,
+      "mean_output_tokens": 1060.5714285714287,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.0035528
+    },
+    "agent": {
+      "n": 7,
+      "passes": 5,
+      "pass_rate": 0.7142857142857143,
+      "wilson_95": [
+        0.35893445183261935,
+        0.9177810759959433
+      ],
+      "recommendation_ok": 5,
+      "quotes_ok": 7,
+      "errors": 0,
+      "by_label_type": {
+        "constructed": {
+          "n": 4,
+          "passes": 4,
+          "wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "real": {
+          "n": 3,
+          "passes": 1,
+          "wilson_95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        }
+      },
+      "latency_mean_s": 2.266714285714286,
+      "latency_p95_s": 2.649,
+      "mean_llm_calls": 2,
+      "mean_prompt_tokens": 1554.4285714285713,
+      "mean_output_tokens": 749.1428571428571,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.002339185714285714
+    }
+  },
+  "repeats": 1,
+  "paired": {
+    "n": 7,
+    "first": "multiagent",
+    "second": "agent",
+    "both_pass": 5,
+    "agent_only_pass": 0,
+    "baseline_only_pass": 0,
+    "both_fail": 2,
+    "first_only_pass": 0,
+    "second_only_pass": 0,
+    "diff_first_minus_second": 0.0,
+    "diff_agent_minus_baseline": 0.0,
+    "bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "verdict": "inconclusive (the interval includes 0)"
+  }
+}
