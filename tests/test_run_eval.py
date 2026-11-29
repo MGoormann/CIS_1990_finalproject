@@ -20,14 +20,14 @@ class RunOneTests(unittest.TestCase):
         self.assertIn("FileNotFoundError", rec["error"])
 
     def test_system_crash_is_recorded(self):
-        def broken(case, penn, rwth):
+        def broken(case):
             raise RuntimeError("Gemini call failed after 2 attempts: 503 UNAVAILABLE")
         rec = run_one(broken, CASE)
         self.assertFalse(rec["passed"])
         self.assertIn("503", rec["error"])
 
     def test_invented_quote_fails_even_with_right_answer(self):
-        def liar(case, penn, rwth):
+        def liar(case):
             return {"recommendation": "reject", "any_invalid_quote": True, "model": "m", "llm_calls": 1,
                     "prompt_tokens": 1, "output_tokens": 1, "details": {}}
         rec = run_one(liar, CASE)

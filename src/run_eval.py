@@ -41,38 +41,51 @@ BOOTSTRAP_SEED = 0
 
 # ---------- the systems ----------------------------------------------------------------
 
-def _agent(case: dict, penn: str, rwth: str) -> dict:
-    from .pipeline import run_pipeline
+# Each system gets only the case's two document paths (never the expected answer) and
+# loads the documents itself, because loading is one of the agent's tool steps.
 
-    report = run_pipeline(penn, rwth)
+def _as_record(report) -> dict:
     return {"recommendation": report.recommendation, "any_invalid_quote": report.any_invalid_quote,
             "model": report.model, "llm_calls": report.llm_calls, "prompt_tokens": report.prompt_tokens,
             "output_tokens": report.output_tokens, "details": asdict(report)}
 
 
-def _baseline(case: dict, penn: str, rwth: str) -> dict:
+def _agent(case: dict) -> dict:
+    """The final agent: plans first, retries, replans (F4)."""
+    from .planner import run_planned_agent
+
+    return _as_record(run_planned_agent(case["penn_doc"], case["rwth_doc"]))
+
+
+def _agent_noplan(case: dict) -> dict:
+    """The simple tool-calling agent without a plan (comparison for F4): loads once, one retry per model call."""
+    from .pipeline import run_pipeline
+
+    return _as_record(run_pipeline(load_document(case["penn_doc"]), load_document(case["rwth_doc"])))
+
+
+def _baseline(case: dict) -> dict:
     from .baseline import run_baseline
 
-    result = run_baseline(penn, rwth)
-    return {"recommendation": result.recommendation, "any_invalid_quote": result.any_invalid_quote,
-            "model": result.model, "llm_calls": result.llm_calls, "prompt_tokens": result.prompt_tokens,
-            "output_tokens": result.output_tokens, "details": asdict(result)}
+    return _as_record(run_baseline(load_document(case["penn_doc"]), load_document(case["rwth_doc"])))
 
 
-def _fake_agent(case: dict, penn: str, rwth: str) -> dict:
+def _fake_agent(case: dict) -> dict:
     """Offline stand-in to test the runner: right on constructed cases, 'partial' on real ones."""
+    load_document(case["penn_doc"]), load_document(case["rwth_doc"])
     rec = case["expected_recommendation"] if case["label_type"] == "constructed" else "partial"
     return {"recommendation": rec, "any_invalid_quote": False, "model": "fake", "llm_calls": 0,
             "prompt_tokens": 0, "output_tokens": 0, "details": {}}
 
 
-def _fake_baseline(case: dict, penn: str, rwth: str) -> dict:
+def _fake_baseline(case: dict) -> dict:
+    load_document(case["penn_doc"]), load_document(case["rwth_doc"])
     return {"recommendation": "reject", "any_invalid_quote": False, "model": "fake", "llm_calls": 0,
             "prompt_tokens": 0, "output_tokens": 0, "details": {}}
 
 
-SYSTEMS = {"agent": _agent, "baseline": _baseline}
-FAKE_SYSTEMS = {"agent": _fake_agent, "baseline": _fake_baseline}
+SYSTEMS = {"agent": _agent, "agent_noplan": _agent_noplan, "baseline": _baseline}
+FAKE_SYSTEMS = {"agent": _fake_agent, "agent_noplan": _fake_agent, "baseline": _fake_baseline}
 
 
 # ---------- running --------------------------------------------------------------------
@@ -108,9 +121,7 @@ def run_one(system_fn, case: dict, trace_path: Path | None = None, system: str =
 def _run_into(record: dict, system_fn, case: dict) -> None:
     start = time.perf_counter()
     try:
-        penn = load_document(case["penn_doc"])
-        rwth = load_document(case["rwth_doc"])
-        record.update(system_fn(case, penn, rwth))
+        record.update(system_fn(case))
     except Exception as error:
         record["error"] = f"{type(error).__name__}: {str(error)[:500]}"
     record["latency_s"] = round(time.perf_counter() - start, 3)  # includes retries and waits
@@ -189,7 +200,7 @@ def summarize(records: list[dict], systems: list[str], repeats: int) -> dict:
         model = ok_rows[0]["model"] if ok_rows else ""
         cost = _cost(model, p_tok, o_tok)
         by_type = {}
-        for t in ("real", "constructed"):
+        for t in sorted({r["label_type"] for r in rows}):
             sub = [r for r in rows if r["label_type"] == t]
             if sub:
                 kt = sum(r["passed"] for r in sub)
@@ -205,18 +216,22 @@ def summarize(records: list[dict], systems: list[str], repeats: int) -> dict:
             "mean_prompt_tokens": p_tok, "mean_output_tokens": o_tok,
             "model": model, "est_cost_per_task_usd": cost,
         }
-    if "agent" in systems and "baseline" in systems:
+    if len(systems) >= 2:  # paired comparison of the first two systems (e.g. agent vs baseline)
+        first, second = systems[0], systems[1]
         by_case = {}
         for r in primary:
             by_case.setdefault(r["case_id"], {})[r["system"]] = r["passed"]
-        ids = sorted(c for c, v in by_case.items() if "agent" in v and "baseline" in v)
-        a = [by_case[c]["agent"] for c in ids]
-        b = [by_case[c]["baseline"] for c in ids]
+        ids = sorted(c for c, v in by_case.items() if first in v and second in v)
+        a = [by_case[c][first] for c in ids]
+        b = [by_case[c][second] for c in ids]
         obs, lo, hi = paired_bootstrap_diff(a, b, BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED)
         verdict = "inconclusive (the interval includes 0)" if lo <= 0 <= hi else (
-            "agent better on this sample" if obs > 0 else "baseline better on this sample")
-        out["paired"] = {"n": len(ids), **paired_counts(a, b),
-                         "diff_agent_minus_baseline": obs, "bootstrap_95": [lo, hi], "verdict": verdict}
+            f"{first} better on this sample" if obs > 0 else f"{second} better on this sample")
+        counts = paired_counts(a, b)  # keys say "agent"/"baseline" = first/second system
+        out["paired"] = {"n": len(ids), "first": first, "second": second, **counts,
+                         "first_only_pass": counts["agent_only_pass"], "second_only_pass": counts["baseline_only_pass"],
+                         "diff_first_minus_second": obs, "diff_agent_minus_baseline": obs,
+                         "bootstrap_95": [lo, hi], "verdict": verdict}
     if repeats > 1:
         var = {}
         for name in systems:
@@ -257,9 +272,10 @@ def format_summary(s: dict, config: dict) -> str:
     if "paired" in s:
         p = s["paired"]
         lo, hi = p["bootstrap_95"]
-        lines += ["", f"Paired ({p['n']} cases): both pass {p['both_pass']}, agent only {p['agent_only_pass']}, "
-                      f"baseline only {p['baseline_only_pass']}, both fail {p['both_fail']}",
-                  f"Difference agent - baseline: {p['diff_agent_minus_baseline']:+.0%}, "
+        lines += ["", f"Paired {p['first']} vs {p['second']} ({p['n']} cases): both pass {p['both_pass']}, "
+                      f"{p['first']} only {p['first_only_pass']}, {p['second']} only {p['second_only_pass']}, "
+                      f"both fail {p['both_fail']}",
+                  f"Difference {p['first']} - {p['second']}: {p['diff_first_minus_second']:+.0%}, "
                   f"95% paired bootstrap {lo:+.0%} to {hi:+.0%} -> {p['verdict']}"]
     if "repeat_variability" in s:
         lines += ["", "Repeat variability:"]

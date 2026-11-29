@@ -59,9 +59,12 @@ class Report:
     prompt_tokens: int = 0
     output_tokens: int = 0
     llm_latency_s: float = 0.0
+    plan_versions: list[dict] = field(default_factory=list)  # F4: every version of the plan
+    events: list[str] = field(default_factory=list)          # F4: retries, failures, replans
+    missing: str = ""                                         # F4: what was missing, if the agent stopped
 
 
-def extract_outcomes(rwth_text: str) -> tuple[list[str], LLMResult]:
+def extract_outcomes(rwth_text: str, max_retries: int = 1) -> tuple[list[str], LLMResult]:
     prompt = (
         "List the learning outcomes (competences, objectives) of the module below. Copy "
         "each one word for word from the document: do not shorten, reword or translate it. "
@@ -70,14 +73,16 @@ def extract_outcomes(rwth_text: str) -> tuple[list[str], LLMResult]:
         "the content items instead. If it has neither, return an empty list.\n\n"
         "=== RWTH MODULE ===\n" + rwth_text
     )
-    result = call_llm(prompt, system=SYSTEM, schema=OutcomeList, step="llm:extract_outcomes")
+    result = call_llm(prompt, system=SYSTEM, schema=OutcomeList, step="llm:extract_outcomes",
+                      max_retries=max_retries)
     return [o.strip() for o in result.parsed.outcomes if o.strip()], result
 
 
 def judge_outcomes(
-    outcomes: list[str], rwth_text: str, penn_text: str
+    outcomes: list[str], rwth_text: str, penn_text: str, max_retries: int = 1, batch: str = "all"
 ) -> tuple[list[OutcomeJudgment], LLMResult]:
-    """Judge ALL outcomes in one model call (the free tier allows few requests per day)."""
+    """Judge the given outcomes in one model call. Normally that is ALL outcomes; after a
+    failure the planning agent may judge them in smaller parts (batch="part")."""
     numbered = "\n".join(f"{i}. {o}" for i, o in enumerate(outcomes, 1))
     prompt = (
         "Does the Penn course cover each of these RWTH learning outcomes?\n\n"
@@ -92,7 +97,8 @@ def judge_outcomes(
         "evidence, give an empty penn_quotes list.\n\n"
         "=== RWTH MODULE ===\n" + rwth_text + "\n\n=== PENN COURSE ===\n" + penn_text
     )
-    result = call_llm(prompt, system=SYSTEM, schema=JudgmentList, step="llm:judge_outcomes")
+    result = call_llm(prompt, system=SYSTEM, schema=JudgmentList, step="llm:judge_outcomes",
+                      max_retries=max_retries, fault_tags={"batch": batch, "n_outcomes": len(outcomes)})
     return result.parsed.judgments, result
 
 
@@ -149,13 +155,18 @@ def run_pipeline(penn_text: str, rwth_text: str) -> Report:
     if reworded:
         notes.append(f"{reworded} of {len(outcomes)} extracted outcomes are not word for word from the RWTH text.")
 
-    results: list[OutcomeResult] = []
     aligned: list[OutcomeJudgment | None] = []
     if outcomes:
         judgments, call = judge_outcomes(outcomes, rwth_text, penn_text)
         calls.append(call)
         aligned = align_judgments(len(outcomes), judgments)
+    return build_report(outcomes, aligned, rwth_text, penn_text, calls, notes)
 
+
+def build_report(outcomes: list[str], aligned: list[OutcomeJudgment | None], rwth_text: str,
+                 penn_text: str, calls: list[LLMResult], notes: list[str]) -> Report:
+    """Check every quote, apply the rule and assemble the report (shared by both agents)."""
+    results: list[OutcomeResult] = []
     for outcome, judgment in zip(outcomes, aligned):
         if judgment is None:
             notes.append(f"No judgment returned for outcome: {outcome[:60]}")
@@ -208,6 +219,17 @@ def format_report(report: Report) -> str:
         lines.append(f"   reasoning: {r.reasoning}")
     for note in report.notes:
         lines.append(f"NOTE: {note}")
+    if report.plan_versions:
+        latest = report.plan_versions[-1]
+        written = sum(v["version"] != "final" for v in report.plan_versions)
+        lines.append("")
+        lines.append(f"PLAN ({latest['reason']}; {written} plan version(s) written):")
+        for s in latest["steps"]:
+            lines.append(f"   {s['n']}. [{s['status']}] {s['description']}" + (f" - {s['note']}" if s["note"] else ""))
+    for event in report.events:
+        lines.append(f"EVENT: {event}")
+    if report.missing:
+        lines.append(f"MISSING: {report.missing}")
     lines.append("")
     lines.append(
         f"{report.llm_calls} model calls, {report.prompt_tokens} prompt + {report.output_tokens} "

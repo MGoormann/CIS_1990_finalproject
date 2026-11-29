@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+from . import faults
 from .trace import record_span
 
 load_dotenv()
@@ -60,12 +61,14 @@ def call_llm(
     max_retries: int = 1,
     retry_wait_s: float = 5.0,
     step: str = "llm",
+    fault_tags: dict | None = None,
 ) -> LLMResult:
     """Call Gemini once (plus up to `max_retries` retries on failure).
 
     If `schema` (a pydantic model class) is given, the answer is forced to be JSON that
     matches it and is returned in `LLMResult.parsed`. Every call is written to the active
     trace (if any) as one span named `step`, e.g. "llm:judge_outcomes".
+    `fault_tags` only matters in fault tests (src/faults.py), e.g. {"batch": "all"}.
     """
     model = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
     config_args: dict[str, Any] = {"temperature": temperature}
@@ -82,6 +85,7 @@ def call_llm(
     span_input = {"system": system, "prompt": prompt, "schema": getattr(schema, "__name__", None)}
     for attempt in range(1, max_retries + 2):
         try:
+            faults.on_llm(step, fault_tags)  # in fault tests this may raise a simulated timeout
             response = _get_client().models.generate_content(
                 model=model, contents=prompt, config=config
             )
