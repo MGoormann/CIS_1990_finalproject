@@ -1,0 +1,21 @@
+{
+  "kind": "F1 retrieval evaluation",
+  "questions_status": "gold answers checked and accepted by the student on 2026-11-29 (before any evaluation run)",
+  "n_questions": 20,
+  "n_boundary": 2,
+  "methods": [
+    "tfidf",
+    "bm25",
+    "embedding",
+    "hybrid"
+  ],
+  "k": 5,
+  "answer_setup_with_retrieval": "hybrid, k=5 (chosen before the run)",
+  "answer_setups": [
+    "agent_find",
+    "with_retrieval",
+    "without_retrieval"
+  ],
+  "agent_find": "plan -> hybrid search top 5 -> extract outcomes once -> frozen compact judge per candidate -> rank",
+  "embed_price_usd_per_million": 0.15
+}

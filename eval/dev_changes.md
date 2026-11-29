@@ -141,3 +141,40 @@ Status: both changes are tested offline (`tests/test_quotes_and_rule.py`) and on
 - Decision, by the rule written before the run ("kept only if dev quality is not worse"): the
   lean judge is NOT used. The final agent keeps the first, small fix (style="compact");
   the lean style stays in the code, documented, but unused. No further F7 tries.
+
+## 2026-11-29 (after the final test run): "find matches" mode of the agent (F1 inside the agent)
+
+- Why: the handout says runtime features must be used in the final agent evaluation. The
+  frozen credit-transfer agent gets both documents, so it has nothing to search; retrieval
+  was evaluated on its own. This adds a second mode of the SAME agent for the student's real
+  use case (RWTH module -> matching Penn courses). It is NOT motivated by the test results,
+  and it does not change the frozen credit-transfer agent, its prompts or its test results
+  (commit `freeze-final`).
+- How it works (`src/find_mode.py`): plan first (F4 planner) -> search the catalog for the top
+  5 Penn courses (hybrid, the setting chosen before the first F1 run; not switched to the
+  embedding search that scored better, because that choice would be tuned on the same 20
+  questions) -> extract the RWTH outcomes once -> judge every candidate with the frozen
+  judge (compact) and the frozen quote check and rule -> answer with the best candidate
+  (recognize before partial before reject; ties: more points, then better search rank).
+  If no candidate reaches partial, the answer is "no match".
+- Evaluation: the 20 checked retrieval questions plus the 2 boundary queries, in one run
+  together with the two earlier F1 setups (one model call with / without retrieval), so all
+  three are compared on the same questions in the same run.
+
+### Result, run `results/20261129T193636Z_retrieval` (20 questions + 2 boundary, all setups in one run)
+
+- Find-matches mode 5/20 first answers right (any of 3 right: 9/20) vs 10/20 for one model call
+  with retrieval and 4/20 without retrieval (both reproduced the earlier run exactly).
+  Mode vs one call with retrieval: -25%, 95% paired bootstrap -45% to -5%: the one call is
+  better. Mode vs no retrieval: +5%, inconclusive. Cost $0.0128 vs $0.0011 per question
+  (6 model calls), 10.8 s vs 1.2 s.
+- Why (per-candidate verdicts in results.jsonl): the frozen credit-transfer judge is strict,
+  as on the test set. It almost never gives "recognize" to a whole RWTH module, so most
+  candidates end as "partial" (or "reject"), and among several "partial" candidates the
+  ranking (points, then search rank) often puts a neighbouring course first (R01, R02, R03,
+  R06, R07: the right course was a "partial" candidate but not ranked first). In 7 questions
+  no candidate reached "partial" ("no match"), e.g. R10, where MEAM 2110 was judged "reject".
+  Some candidates had invented quotes (R05, R19, R20).
+- Decision: reported as it is. The mode is not tuned on these 20 questions, because they are
+  its evaluation set. Ideas for next steps go into the write-up (rank candidates jointly in one
+  comparison call, or by points per outcome).
