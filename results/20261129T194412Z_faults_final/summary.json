@@ -1,0 +1,163 @@
+{
+  "systems": {
+    "agent": {
+      "n": 15,
+      "passes": 13,
+      "pass_rate": 0.8666666666666667,
+      "wilson_95": [
+        0.6211801716767764,
+        0.9626387408969346
+      ],
+      "recommendation_ok": 13,
+      "quotes_ok": 15,
+      "errors": 0,
+      "by_label_type": {
+        "bad_data": {
+          "n": 5,
+          "passes": 4,
+          "wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        },
+        "timeout": {
+          "n": 5,
+          "passes": 5,
+          "wilson_95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "tool_failure": {
+          "n": 5,
+          "passes": 4,
+          "wilson_95": [
+            0.37553462976252533,
+            0.9637758913675698
+          ]
+        }
+      },
+      "latency_mean_s": 6.5746,
+      "latency_p95_s": 16.343700000000005,
+      "mean_llm_calls": 1.4666666666666666,
+      "mean_prompt_tokens": 1069.2,
+      "mean_output_tokens": 550.8,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.00169776
+    },
+    "agent_noplan": {
+      "n": 15,
+      "passes": 1,
+      "pass_rate": 0.06666666666666667,
+      "wilson_95": [
+        0.011866895493268553,
+        0.2981652987378003
+      ],
+      "recommendation_ok": 1,
+      "quotes_ok": 6,
+      "errors": 9,
+      "by_label_type": {
+        "bad_data": {
+          "n": 5,
+          "passes": 0,
+          "wilson_95": [
+            0.0,
+            0.43448246478317476
+          ]
+        },
+        "timeout": {
+          "n": 5,
+          "passes": 1,
+          "wilson_95": [
+            0.03622410863243014,
+            0.6244653702374747
+          ]
+        },
+        "tool_failure": {
+          "n": 5,
+          "passes": 0,
+          "wilson_95": [
+            0.0,
+            0.43448246478317476
+          ]
+        }
+      },
+      "latency_mean_s": 2.4608666666666665,
+      "latency_p95_s": 6.3519000000000005,
+      "mean_llm_calls": 1.3333333333333333,
+      "mean_prompt_tokens": 950.1666666666666,
+      "mean_output_tokens": 438.3333333333333,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.0013808833333333332
+    }
+  },
+  "repeats": 1,
+  "pairs": [
+    {
+      "n": 15,
+      "first": "agent",
+      "second": "agent_noplan",
+      "both_pass": 1,
+      "agent_only_pass": 12,
+      "baseline_only_pass": 0,
+      "both_fail": 2,
+      "first_only_pass": 12,
+      "second_only_pass": 0,
+      "diff_first_minus_second": 0.8,
+      "diff_agent_minus_baseline": 0.8,
+      "bootstrap_95": [
+        0.6,
+        1.0
+      ],
+      "verdict": "agent better on this sample"
+    }
+  ],
+  "paired": {
+    "n": 15,
+    "first": "agent",
+    "second": "agent_noplan",
+    "both_pass": 1,
+    "agent_only_pass": 12,
+    "baseline_only_pass": 0,
+    "both_fail": 2,
+    "first_only_pass": 12,
+    "second_only_pass": 0,
+    "diff_first_minus_second": 0.8,
+    "diff_agent_minus_baseline": 0.8,
+    "bootstrap_95": [
+      0.6,
+      1.0
+    ],
+    "verdict": "agent better on this sample"
+  },
+  "by_recoverable": {
+    "agent": {
+      "recoverable": {
+        "n": 10,
+        "passes": 8
+      },
+      "unrecoverable": {
+        "n": 5,
+        "passes": 5
+      }
+    },
+    "agent_noplan": {
+      "recoverable": {
+        "n": 10,
+        "passes": 1
+      },
+      "unrecoverable": {
+        "n": 5,
+        "passes": 0
+      }
+    }
+  },
+  "crashes": {
+    "agent": 0,
+    "agent_noplan": 9
+  },
+  "judged_broken_data": {
+    "agent": 0,
+    "agent_noplan": 2
+  }
+}

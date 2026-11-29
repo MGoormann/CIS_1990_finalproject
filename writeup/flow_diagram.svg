@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#333;stroke-width:1.4}
+      .data{fill:#eef4fb;stroke:#2c5d8f;stroke-width:1.4}
+      .llm{fill:#fdf1e3;stroke:#b36b00;stroke-width:1.4}
+      .code{fill:#eaf6ea;stroke:#2e7d32;stroke-width:1.4}
+      .t{font-weight:bold}
+      .s{font-size:11px;fill:#444}
+      .ln{stroke:#333;stroke-width:1.3;fill:none;marker-end:url(#a)}
+      .dash{stroke:#888;stroke-width:1.2;fill:none;stroke-dasharray:5 4;marker-end:url(#a)}
+    </style>
+  </defs>
+
+  <text x="20" y="28" font-size="17" class="t">Credit Transfer agent: data and tool flow</text>
+  <text x="20" y="46" class="s">Blue = data / tools, orange = model calls (Gemini 3.5 Flash-Lite), green = plain code. Dashed = trace (F7).</text>
+
+  <!-- data sources -->
+  <rect x="20" y="70" width="190" height="56" rx="6" class="data"/>
+  <text x="30" y="92" class="t">RWTH module text</text>
+  <text x="30" y="110" class="s">dated snapshot, data/documents/rwth</text>
+  <rect x="20" y="140" width="190" height="56" rx="6" class="data"/>
+  <text x="30" y="162" class="t">Penn course text</text>
+  <text x="30" y="180" class="s">dated snapshot, data/documents/penn</text>
+
+  <!-- planner -->
+  <rect x="250" y="70" width="210" height="126" rx="6" class="code"/>
+  <text x="260" y="92" class="t">Planner (F4)</text>
+  <text x="260" y="112" class="s">1. writes the plan first</text>
+  <text x="260" y="128" class="s">2. load_document (retry 1-2-4 s)</text>
+  <text x="260" y="144" class="s">3. check: empty, error page,</text>
+  <text x="260" y="160" class="s">    cut off, broken, wrong course</text>
+  <text x="260" y="176" class="s">fail -> replan: backup copy / stop</text>
+
+  <!-- extract -->
+  <rect x="500" y="70" width="200" height="56" rx="6" class="llm"/>
+  <text x="510" y="92" class="t">Extract outcomes</text>
+  <text x="510" y="110" class="s">word for word from RWTH text</text>
+
+  <!-- judge -->
+  <rect x="500" y="150" width="200" height="70" rx="6" class="llm"/>
+  <text x="510" y="172" class="t">Judge each outcome</text>
+  <text x="510" y="190" class="s">full / partial / none + quotes</text>
+  <text x="510" y="206" class="s">compact answer (F7 fix)</text>
+
+  <!-- decide -->
+  <rect x="740" y="110" width="220" height="110" rx="6" class="code"/>
+  <text x="750" y="132" class="t">Decide (code)</text>
+  <text x="750" y="152" class="s">every quote checked in its source</text>
+  <text x="750" y="168" class="s">points: full 1, partial 0.5, none 0</text>
+  <text x="750" y="184" class="s">recognize / partial / reject /</text>
+  <text x="750" y="200" class="s">not_enough_information</text>
+
+  <path d="M210,98 L250,98" class="ln"/>
+  <path d="M210,168 L250,168" class="ln"/>
+  <path d="M460,98 L500,98" class="ln"/>
+  <path d="M600,126 L600,150" class="ln"/>
+  <path d="M460,170 L500,180" class="ln"/>
+  <path d="M700,185 L740,170" class="ln"/>
+
+  <!-- F3 variant -->
+  <rect x="250" y="260" width="450" height="96" rx="6" class="box"/>
+  <text x="260" y="282" class="t">F3 variant: advocate + critic (replaces "Judge")</text>
+  <rect x="265" y="296" width="120" height="44" rx="5" class="llm"/>
+  <text x="275" y="322">Advocate</text>
+  <rect x="398" y="296" width="168" height="44" rx="5" class="code"/>
+  <text x="406" y="314" class="s">Controller (code) + board</text>
+  <text x="406" y="330" class="s">stop: no objection / 2 rounds</text>
+  <rect x="580" y="296" width="105" height="44" rx="5" class="llm"/>
+  <text x="595" y="322">Critic</text>
+  <path d="M385,318 L398,318" class="ln"/>
+  <path d="M566,312 L580,312" class="ln"/>
+  <path d="M580,326 L566,326" class="ln"/>
+  <path d="M700,300 C740,290 760,250 800,220" class="ln"/>
+
+  <!-- F1 find mode -->
+  <rect x="20" y="400" width="190" height="56" rx="6" class="data"/>
+  <text x="30" y="422" class="t">Penn catalog PDF</text>
+  <text x="30" y="440" class="s">11,784 courses, 2026-27</text>
+  <rect x="250" y="390" width="210" height="76" rx="6" class="data"/>
+  <text x="260" y="412" class="t">Search index (F1)</text>
+  <text x="260" y="430" class="s">12,745 passages, filters</text>
+  <text x="260" y="446" class="s">TF-IDF, BM25, embeddings, hybrid</text>
+  <rect x="500" y="390" width="200" height="76" rx="6" class="box"/>
+  <text x="510" y="412" class="t">Find-matches mode</text>
+  <text x="510" y="430" class="s">top 5 candidates -> judge each</text>
+  <text x="510" y="446" class="s">with the same agent -> rank</text>
+  <path d="M210,428 L250,428" class="ln"/>
+  <path d="M460,428 L500,428" class="ln"/>
+  <path d="M600,390 L600,220" class="dash"/>
+  <rect x="740" y="390" width="220" height="76" rx="6" class="box"/>
+  <text x="750" y="412" class="t">Answer</text>
+  <text x="750" y="430" class="s">recommendation + checked quotes</text>
+  <text x="750" y="446" class="s">or matching Penn courses</text>
+  <path d="M850,220 L850,390" class="ln"/>
+  <path d="M700,440 L740,440" class="ln"/>
+
+  <!-- trace -->
+  <rect x="20" y="510" width="940" height="60" rx="6" class="box"/>
+  <text x="30" y="532" class="t">Trace (F7): one JSON line per step</text>
+  <text x="30" y="552" class="s">plan, events, every model call (input, output, latency, tokens), document load, search, quote check; secrets redacted -> python -m src.traces</text>
+  <path d="M355,196 L355,510" class="dash"/>
+  <path d="M640,220 L640,510" class="dash"/>
+</svg>
