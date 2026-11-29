@@ -1,0 +1,68 @@
+{
+  "run_id": "20261129T033845Z_test_final",
+  "started_utc": "20261129T033845Z",
+  "split": "test",
+  "label": "final",
+  "fake": false,
+  "systems": [
+    "agent",
+    "baseline",
+    "multiagent",
+    "agent_before"
+  ],
+  "pairs": [
+    [
+      "agent",
+      "baseline"
+    ],
+    [
+      "multiagent",
+      "agent"
+    ],
+    [
+      "agent",
+      "agent_before"
+    ]
+  ],
+  "repeats": 1,
+  "case_ids": [
+    "case08",
+    "case09",
+    "case10",
+    "case11",
+    "case12",
+    "case13",
+    "case14",
+    "case15",
+    "case16",
+    "case17",
+    "case18",
+    "case19",
+    "case20",
+    "case21",
+    "case22",
+    "case23",
+    "case24",
+    "case25",
+    "case26",
+    "case27",
+    "case28",
+    "case29",
+    "case30",
+    "case31",
+    "case32"
+  ],
+  "git_commit": "f90e574f27a5f06d168009fc9c8182f8228eb948",
+  "git_uncommitted_changes": false,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "retry_policy": "1 retry per model call after 5 s; 90 s timeout per request",
+  "request_timeout_ms": 90000,
+  "latency_includes": "document loading, all model calls, retries and waits",
+  "python": "3.14.5",
+  "google_genai": "3.0.0",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 0
+  }
+}

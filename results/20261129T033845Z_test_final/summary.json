@@ -1,0 +1,227 @@
+{
+  "systems": {
+    "agent": {
+      "n": 25,
+      "passes": 17,
+      "pass_rate": 0.68,
+      "wilson_95": [
+        0.48410269273102247,
+        0.8279480969309202
+      ],
+      "recommendation_ok": 17,
+      "quotes_ok": 25,
+      "errors": 0,
+      "by_label_type": {
+        "constructed": {
+          "n": 20,
+          "passes": 16,
+          "wilson_95": [
+            0.5839825677481064,
+            0.919342337420202
+          ]
+        },
+        "real": {
+          "n": 5,
+          "passes": 1,
+          "wilson_95": [
+            0.03622410863243014,
+            0.6244653702374747
+          ]
+        }
+      },
+      "latency_mean_s": 2.5818,
+      "latency_p95_s": 3.8596,
+      "mean_llm_calls": 2,
+      "mean_prompt_tokens": 1490.52,
+      "mean_output_tokens": 838.6,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.002543656
+    },
+    "baseline": {
+      "n": 25,
+      "passes": 17,
+      "pass_rate": 0.68,
+      "wilson_95": [
+        0.48410269273102247,
+        0.8279480969309202
+      ],
+      "recommendation_ok": 18,
+      "quotes_ok": 23,
+      "errors": 0,
+      "by_label_type": {
+        "constructed": {
+          "n": 20,
+          "passes": 16,
+          "wilson_95": [
+            0.5839825677481064,
+            0.919342337420202
+          ]
+        },
+        "real": {
+          "n": 5,
+          "passes": 1,
+          "wilson_95": [
+            0.03622410863243014,
+            0.6244653702374747
+          ]
+        }
+      },
+      "latency_mean_s": 1.02628,
+      "latency_p95_s": 1.4354,
+      "mean_llm_calls": 1,
+      "mean_prompt_tokens": 681.44,
+      "mean_output_tokens": 244.6,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.000815932
+    },
+    "multiagent": {
+      "n": 25,
+      "passes": 16,
+      "pass_rate": 0.64,
+      "wilson_95": [
+        0.44518497748164865,
+        0.7975211922554178
+      ],
+      "recommendation_ok": 18,
+      "quotes_ok": 22,
+      "errors": 0,
+      "by_label_type": {
+        "constructed": {
+          "n": 20,
+          "passes": 14,
+          "wilson_95": [
+            0.4810271816464765,
+            0.8545227551323956
+          ]
+        },
+        "real": {
+          "n": 5,
+          "passes": 2,
+          "wilson_95": [
+            0.11762077423264783,
+            0.769275718723987
+          ]
+        }
+      },
+      "latency_mean_s": 3.78816,
+      "latency_p95_s": 5.9862,
+      "mean_llm_calls": 3.2,
+      "mean_prompt_tokens": 3107,
+      "mean_output_tokens": 1211.32,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.003960399999999999
+    },
+    "agent_before": {
+      "n": 25,
+      "passes": 17,
+      "pass_rate": 0.68,
+      "wilson_95": [
+        0.48410269273102247,
+        0.8279480969309202
+      ],
+      "recommendation_ok": 17,
+      "quotes_ok": 24,
+      "errors": 0,
+      "by_label_type": {
+        "constructed": {
+          "n": 20,
+          "passes": 15,
+          "wilson_95": [
+            0.531299122381256,
+            0.8881382985923343
+          ]
+        },
+        "real": {
+          "n": 5,
+          "passes": 2,
+          "wilson_95": [
+            0.11762077423264783,
+            0.769275718723987
+          ]
+        }
+      },
+      "latency_mean_s": 2.65228,
+      "latency_p95_s": 3.7598000000000003,
+      "mean_llm_calls": 2,
+      "mean_prompt_tokens": 1440.36,
+      "mean_output_tokens": 895.36,
+      "model": "gemini-3.5-flash-lite",
+      "est_cost_per_task_usd": 0.002670508
+    }
+  },
+  "repeats": 1,
+  "pairs": [
+    {
+      "n": 25,
+      "first": "agent",
+      "second": "baseline",
+      "both_pass": 16,
+      "agent_only_pass": 1,
+      "baseline_only_pass": 1,
+      "both_fail": 7,
+      "first_only_pass": 1,
+      "second_only_pass": 1,
+      "diff_first_minus_second": 0.0,
+      "diff_agent_minus_baseline": 0.0,
+      "bootstrap_95": [
+        -0.12,
+        0.12
+      ],
+      "verdict": "inconclusive (the interval includes 0)"
+    },
+    {
+      "n": 25,
+      "first": "multiagent",
+      "second": "agent",
+      "both_pass": 15,
+      "agent_only_pass": 1,
+      "baseline_only_pass": 2,
+      "both_fail": 7,
+      "first_only_pass": 1,
+      "second_only_pass": 2,
+      "diff_first_minus_second": -0.04,
+      "diff_agent_minus_baseline": -0.04,
+      "bootstrap_95": [
+        -0.16,
+        0.08
+      ],
+      "verdict": "inconclusive (the interval includes 0)"
+    },
+    {
+      "n": 25,
+      "first": "agent",
+      "second": "agent_before",
+      "both_pass": 16,
+      "agent_only_pass": 1,
+      "baseline_only_pass": 1,
+      "both_fail": 7,
+      "first_only_pass": 1,
+      "second_only_pass": 1,
+      "diff_first_minus_second": 0.0,
+      "diff_agent_minus_baseline": 0.0,
+      "bootstrap_95": [
+        -0.12,
+        0.12
+      ],
+      "verdict": "inconclusive (the interval includes 0)"
+    }
+  ],
+  "paired": {
+    "n": 25,
+    "first": "agent",
+    "second": "baseline",
+    "both_pass": 16,
+    "agent_only_pass": 1,
+    "baseline_only_pass": 1,
+    "both_fail": 7,
+    "first_only_pass": 1,
+    "second_only_pass": 1,
+    "diff_first_minus_second": 0.0,
+    "diff_agent_minus_baseline": 0.0,
+    "bootstrap_95": [
+      -0.12,
+      0.12
+    ],
+    "verdict": "inconclusive (the interval includes 0)"
+  }
+}
