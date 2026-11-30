@@ -26,3 +26,5 @@ data/index/
 
 # Write-up drafts and material - kept local only
 writeup/
+# Local copies of outputs - kept local only
+Claude outputs/
