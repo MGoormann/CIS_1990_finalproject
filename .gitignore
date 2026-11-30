@@ -28,3 +28,5 @@ data/index/
 writeup/
 # Local copies of outputs - kept local only
 Claude outputs/
+# Live demo inputs (snapshots fetched by run_case.py) - kept local only
+data/documents/live/

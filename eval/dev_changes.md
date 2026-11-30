@@ -178,3 +178,26 @@ Status: both changes are tested offline (`tests/test_quotes_and_rule.py`) and on
 - Decision: reported as it is. The mode is not tuned on these 20 questions, because they are
   its evaluation set. Ideas for next steps go into the write-up (rank candidates jointly in one
   comparison call, or by points per outcome).
+
+## 2026-11-30: live inputs for the demo (input handling only)
+
+- Why: in the demo the staff choose the input for a live run. Before, `run_case.py` only took a
+  case_id from `eval/cases.csv`.
+- Change: `run_case.py` also takes any pair: `--penn-code` (course text from the saved Penn
+  catalog passages), `--rwth-module` (module from the WiMB handbook, matched by title, via
+  `src/handbook.py find_module`), `--penn-doc/--rwth-doc` (documents in data/documents/) or
+  `--penn-file/--rwth-file` (any file). Fetched texts are saved as dated snapshots in
+  `data/documents/live/` (git-ignored) and loaded through the normal document tool.
+- Not changed: the agent, its prompts, the judge, the quote check and the rule (no diff to
+  `freeze-final` in src/pipeline.py, planner.py, multiagent.py, quotes.py, documents.py, llm.py).
+  No evaluation was rerun; all reported results stay valid.
+- Tried on three new pairs (not in any case set): MEAM 2030 vs Thermodynamics I/II -> partial,
+  ECON 0100 vs Introduction to Economics -> partial, MKTG 1010 vs Mechanics I -> reject.
+- Fix (same day): in a normal PowerShell, `pdftotext` was not on the PATH (it is installed only
+  with Git for Windows), so `--rwth-module` crashed. Now `src/pdftools.py` finds pdftotext on the
+  PATH or in the Git for Windows folder, all 95 WiMB handbook modules are saved once in
+  `data/index/rwth_wimb_modules.json` (git-ignored; `python -m src.handbook --build-cache`), and
+  a PDF given with `--penn-file/--rwth-file` is converted in run_case.py. The agent's document
+  loader is unchanged. Checked in PowerShell with Git removed from the PATH.
+- Note from the trials: the same pair (MEAM 2030 vs Thermodynamics I/II) answered partial in
+  one run and recognize in another: run-to-run variation at temperature 0, as seen on dev.

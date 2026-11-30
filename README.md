@@ -26,6 +26,20 @@ python run_case.py case01            # the final agent on one case from eval/cas
 python run_case.py case01 --multi    # the advocate + critic variant (F3)
 ```
 
+Any other pair (for example an input chosen in the demo):
+
+```bash
+python run_case.py --penn-code "MEAM 2030" --rwth-module "Thermodynamics I/II"
+python run_case.py --penn-code "MEAM 2030" --rwth-doc rwth/Waerme_und_Stoffuebertragung_I.txt
+python run_case.py --penn-file syllabus.pdf --rwth-file module.txt --expected partial
+python -m src.handbook --list        # all module titles in the WiMB handbook
+```
+
+`--penn-code` needs the saved catalog passages (`data/index/`, see F1 below); `--rwth-module`
+needs the WiMB handbook modules, saved once from the PDF in `data/raw_sources/rwth_handbook/`
+with `python -m src.handbook --build-cache`. PDFs are read with `pdftotext` (poppler), found on
+the PATH or in the Git for Windows folder.
+
 Prints the plan, every outcome with its verdict and checked quotes, the recommendation, whether
 it matches the expected answer, and the path of the trace it wrote.
 

@@ -16,8 +16,6 @@ How the catalog is split (the documented passage rule of F1):
 
 import json
 import re
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -35,10 +33,9 @@ ALSO_OFFERED = re.compile(r"Also Offered As:\s*((?:[A-Z]{2,5} \d{4}(?:,\s*)?)+)"
 
 
 def catalog_text(pdf: Path = CATALOG_PDF) -> str:
-    if not shutil.which("pdftotext"):
-        raise RuntimeError("pdftotext is needed to read the catalog PDF but was not found on PATH.")
-    out = subprocess.run(["pdftotext", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, check=True)
-    return out.stdout.decode("utf-8", errors="replace").replace("\r\n", "\n")
+    from .pdftools import pdf_to_text
+
+    return pdf_to_text(pdf)
 
 
 def parse_courses(text: str) -> list[dict]:
