@@ -1,4 +1,6 @@
-"""Offline tests for advocate + critic + controller (feature F3).
+"""Feature: F3 (multi-agent coordination).
+
+Offline tests for advocate + critic + controller (feature F3).
 
 A fake Gemini plays both agents instantly and for free. We decide what the fake critic
 and the fake advocate answer, then check that the controller does the right thing.

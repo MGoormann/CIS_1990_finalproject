@@ -1,4 +1,6 @@
-"""Tracing (feature F7, Observability): a record of every step the agent takes.
+"""Feature: F7 (observability).
+
+Tracing (feature F7, Observability): a record of every step the agent takes.
 
 A *trace* is one run of one system on one case. It consists of *spans*: one line per step
 (a model call, a document load, a quote check). Each span stores the input, the output,

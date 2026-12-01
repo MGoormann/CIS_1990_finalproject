@@ -1,4 +1,6 @@
-"""Offline tests for the case table checker. Run:  python -m unittest discover tests"""
+"""Feature: core.
+
+Offline tests for the case table checker. Run:  python -m unittest discover tests"""
 
 import tempfile
 import unittest

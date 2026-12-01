@@ -1,4 +1,6 @@
-"""Offline tests for the live-input helpers of run_case.py and the handbook title search."""
+"""Feature: core.
+
+Offline tests for the live-input helpers of run_case.py and the handbook title search."""
 
 import tempfile
 import unittest

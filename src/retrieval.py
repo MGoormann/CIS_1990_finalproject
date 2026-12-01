@@ -1,4 +1,6 @@
-"""Search over the Penn catalog passages (feature F1: retrieval).
+"""Feature: F1 (retrieval).
+
+Search over the Penn catalog passages (feature F1: retrieval).
 
 Four ways to rank passages for a query (an RWTH module text):
 

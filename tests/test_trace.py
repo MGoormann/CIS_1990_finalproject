@@ -1,4 +1,6 @@
-"""Offline tests for tracing (feature F7). No API calls. Run:  python -m unittest discover tests"""
+"""Feature: F7 (observability).
+
+Offline tests for tracing (feature F7). No API calls. Run:  python -m unittest discover tests"""
 
 import json
 import tempfile

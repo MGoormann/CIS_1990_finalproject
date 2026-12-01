@@ -1,4 +1,6 @@
-"""Offline tests for retrieval (feature F1): catalog splitting, word search, filters,
+"""Feature: F1 (retrieval).
+
+Offline tests for retrieval (feature F1): catalog splitting, word search, filters,
 hybrid fusion, and the answer check. A tiny made-up catalog and fake embeddings are used,
 so nothing is downloaded or paid for.  Run:  python -m unittest discover tests
 """

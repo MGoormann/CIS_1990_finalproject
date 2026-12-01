@@ -1,4 +1,6 @@
-"""Cut the Penn catalog PDF into passages for search (feature F1).
+"""Feature: F1 (retrieval).
+
+Cut the Penn catalog PDF into passages for search (feature F1).
 
 How the catalog is split (the documented passage rule of F1):
 - pdftotext in reading order puts every course on ONE line that starts with its code

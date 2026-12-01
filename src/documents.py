@@ -1,4 +1,6 @@
-"""Loading course documents and eval cases from disk."""
+"""Feature: core.
+
+Loading course documents and eval cases from disk."""
 
 import re
 import shutil

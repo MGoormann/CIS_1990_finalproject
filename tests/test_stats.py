@@ -1,4 +1,6 @@
-"""Offline tests for the statistics. Run:  python -m unittest discover tests"""
+"""Feature: core.
+
+Offline tests for the statistics. Run:  python -m unittest discover tests"""
 
 import math
 import unittest

@@ -1,4 +1,6 @@
-"""The baseline: the simplest thing most people would try first.
+"""Feature: core.
+
+The baseline: the simplest thing most people would try first.
 
 One single Gemini call gets both documents and answers directly (proposal, Section 3).
 It uses the same model, the same system text and the same documents as the agent, and

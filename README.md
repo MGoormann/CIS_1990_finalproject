@@ -5,6 +5,18 @@ and recommends **recognize / partial / reject / not_enough_information**, with q
 documents that are checked in code. A second mode finds matching Penn courses for an RWTH module.
 
 Features: F1 retrieval, F3 advocate + critic, F4 planning and error recovery, F7 tracing.
+
+### Which files belong to which feature
+
+| Feature | Files (in `src/`, tests in `tests/`) | Used in |
+|---|---|---|
+| Core | `pipeline.py` (prompts, quote check, rule), `llm.py` (Gemini), `documents.py` (document tool), `quotes.py`, `baseline.py`, `run_eval.py`, `stats.py`, `pricing.py`, `cases.py`, `run_case.py` | every run |
+| **F4** Planning and error recovery | `planner.py` (**the final agent**), `faults.py`, `run_faults.py` · tests: `test_planner.py` | every run of the final agent |
+| **F7** Observability | `trace.py`, `traces.py` (+ cost by step via `pricing.py`) · tests: `test_trace.py` | every run (traces) |
+| **F3** Multi-agent coordination | `multiagent.py` · tests: `test_multiagent.py` | the `multiagent` system and `run_case.py --multi` |
+| **F1** Retrieval | `catalog.py`, `retrieval.py`, `rag.py`, `find_mode.py`, `run_retrieval.py`, `handbook.py` (+ `pdftools.py`) · tests: `test_retrieval.py`, `test_find_mode.py` | the find-matches mode and the F1 evaluation |
+
+Every file also names its feature in its first line.
 Model: `gemini-3.5-flash-lite` (Gemini Developer API), temperature 0.
 
 ## Setup

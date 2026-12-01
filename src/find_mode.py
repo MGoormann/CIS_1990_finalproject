@@ -1,4 +1,6 @@
-"""The agent's "find matches" mode: RWTH module -> matching Penn courses (F1 inside the agent).
+"""Feature: F1 (retrieval).
+
+The agent's "find matches" mode: RWTH module -> matching Penn courses (F1 inside the agent).
 
 The credit-transfer agent judges ONE given pair of documents. This mode answers the student's
 real question, "which Penn courses could be credited for my RWTH module?", with the same

@@ -1,4 +1,6 @@
-"""Evaluation of feature F1 (handout Section 6.1, Evaluation and Analysis rows).
+"""Feature: F1 (retrieval).
+
+Evaluation of feature F1 (handout Section 6.1, Evaluation and Analysis rows).
 
 Part 1 - search quality: for each of the 20 questions (eval/retrieval_questions.json) and
 each method (tfidf, bm25, embedding, hybrid): is a right Penn course in the first five

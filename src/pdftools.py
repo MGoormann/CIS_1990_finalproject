@@ -1,4 +1,6 @@
-"""Find and run pdftotext (poppler), also when it is only installed with Git for Windows."""
+"""Feature: helper for F1 and the live inputs (reads PDFs).
+
+Find and run pdftotext (poppler), also when it is only installed with Git for Windows."""
 
 import os
 import shutil

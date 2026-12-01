@@ -1,4 +1,6 @@
-"""Statistics required by the handout, Section 4.2 (step 3), using only the standard library.
+"""Feature: core.
+
+Statistics required by the handout, Section 4.2 (step 3), using only the standard library.
 
 - Wilson interval: a 95% range for a pass rate measured on a small number of cases.
 - Paired table: for each case, did both systems pass, only one, or neither?

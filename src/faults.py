@@ -1,4 +1,6 @@
-"""Fault injection for feature F4 (planning and error recovery).
+"""Feature: F4 (planning and error recovery).
+
+Fault injection for feature F4 (planning and error recovery).
 
 To test whether the agent recovers from problems, we cause the problems on purpose:
 a tool fails, a model call times out, or a document comes back broken. This happens only

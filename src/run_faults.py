@@ -1,4 +1,6 @@
-"""Fault runner for feature F4 (handout Section 6.4, Evaluation part).
+"""Feature: F4 (planning and error recovery).
+
+Fault runner for feature F4 (handout Section 6.4, Evaluation part).
 
 Runs the planning agent and the simple agent without a plan on the same 15 fault cases
 (eval/fault_cases.json) and saves per-case results, traces and a summary, using the same

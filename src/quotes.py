@@ -1,4 +1,6 @@
-"""Exact quote checking: is a quote really in the source document?
+"""Feature: core.
+
+Exact quote checking: is a quote really in the source document?
 
 This is plain string matching, no model involved. Only whitespace, upper/lower case and
 typographic characters (curly quotes, different dashes, non-breaking spaces) are ignored,

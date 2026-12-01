@@ -1,4 +1,6 @@
-"""Advocate, critic and controller (feature F3: multi-agent coordination).
+"""Feature: F3 (multi-agent coordination).
+
+Advocate, critic and controller (feature F3: multi-agent coordination).
 
 Two agents with different jobs work on a shared BOARD (one row per RWTH learning outcome):
 

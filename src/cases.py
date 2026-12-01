@@ -1,4 +1,6 @@
-"""The case table (eval/cases.csv) and a checker for it.
+"""Feature: core.
+
+The case table (eval/cases.csv) and a checker for it.
 
 Each row is one eval case: an input (a Penn document and an RWTH document) plus the
 expected answer. The checker catches mistakes in the table before any model is run.

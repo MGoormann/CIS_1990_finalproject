@@ -1,4 +1,6 @@
-"""Search and analyze trace files (feature F7, Observability).
+"""Feature: F7 (observability).
+
+Search and analyze trace files (feature F7, Observability).
 
     python -m src.traces results/<run>                      # list all spans of a run
     python -m src.traces results/<run> --case case02        # only one case

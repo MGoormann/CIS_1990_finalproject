@@ -1,4 +1,6 @@
-"""The evaluation runner (handout, Section 4: Evaluation row, and Section 4.2).
+"""Feature: core.
+
+The evaluation runner (handout, Section 4: Evaluation row, and Section 4.2).
 
 It runs the agent and the baseline on the same cases, grades every answer in code,
 saves the per-case evidence, and computes the statistics.

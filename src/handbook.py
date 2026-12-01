@@ -1,4 +1,6 @@
-"""Cut single modules out of an RWTH module handbook PDF (used to write the F1 questions).
+"""Feature: F1 (retrieval) and the demo's live inputs.
+
+Cut single modules out of an RWTH module handbook PDF (used to write the F1 questions).
 
 pdftotext in reading order gives, for each module page: the title line
 "<Title> (Compulsory subject)", a few metadata lines, then the content and the learning

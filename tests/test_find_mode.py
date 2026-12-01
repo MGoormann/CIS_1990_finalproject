@@ -1,4 +1,6 @@
-"""Offline tests for the agent's find-matches mode (F1 inside the agent).
+"""Feature: F1 (retrieval).
+
+Offline tests for the agent's find-matches mode (F1 inside the agent).
 
 A fake search returns three made-up Penn courses; a fake Gemini extracts outcomes and judges
 each candidate ('full' if the Penn text contains "heat", else 'none').

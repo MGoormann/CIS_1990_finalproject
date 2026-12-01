@@ -1,4 +1,8 @@
-"""The simple first version of the agent (no advocate/critic, no retrieval yet).
+"""Feature: core.
+
+The agent's core steps: the prompts for extracting and judging outcomes, the quote check
+and the recommendation rule (used by the final agent in planner.py). run_pipeline() is the
+older simple agent without a plan, kept as the comparison system agent_noplan.
 
 Steps: extract RWTH learning outcomes -> judge each outcome against the Penn text with
 quotes -> verify every quote in code -> compute the recommendation with a fixed rule.

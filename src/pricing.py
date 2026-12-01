@@ -1,4 +1,6 @@
-"""List prices for cost estimates (handout, Section 4.2, "Analysis row").
+"""Feature: core, also used by F7 (cost by step).
+
+List prices for cost estimates (handout, Section 4.2, "Analysis row").
 
 Estimated cost = input tokens x input price + output tokens x output price.
 Prices are copied by hand from the provider's pricing page; a model that is not listed

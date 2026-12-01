@@ -1,4 +1,6 @@
-"""The planning agent (feature F4: planning and error recovery). This is the final agent.
+"""Feature: F4 (planning and error recovery); this is the final agent.
+
+The planning agent (feature F4: planning and error recovery). This is the final agent.
 
 Before its first tool call it writes down a numbered plan. It then works through the
 plan step by step. When a step fails it does not carry on blindly:

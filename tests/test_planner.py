@@ -1,4 +1,6 @@
-"""Offline tests for the planning agent and fault injection (feature F4).
+"""Feature: F4 (planning and error recovery).
+
+Offline tests for the planning agent and fault injection (feature F4).
 
 A fake Gemini answers instantly and for free, so every recovery path can be tested
 without API calls. Run:  python -m unittest discover tests

@@ -1,4 +1,6 @@
-"""The single place where Gemini is called.
+"""Feature: core.
+
+The single place where Gemini is called.
 
 Every model call in the project goes through `call_llm`, so token counts and latency are
 recorded in one spot (this is the base for the observability feature later).

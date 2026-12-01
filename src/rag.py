@@ -1,4 +1,6 @@
-"""Answer "which Penn courses match this RWTH module?" with or without retrieval (F1).
+"""Feature: F1 (retrieval).
+
+Answer "which Penn courses match this RWTH module?" with or without retrieval (F1).
 
 - without retrieval: Gemini answers from what it remembers about Penn (no catalog text).
 - with retrieval:    the search (hybrid by default, chosen BEFORE any evaluation) finds

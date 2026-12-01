@@ -1,4 +1,6 @@
-"""Run the agent on one case, or on any Penn course / RWTH module pair.
+"""Feature: core.
+
+Run the agent on one case, or on any Penn course / RWTH module pair.
 
     python run_case.py case01                                   # a case from eval/cases.csv
     python run_case.py --penn-code "MEAM 2030" --rwth-module "Thermodynamics I/II"

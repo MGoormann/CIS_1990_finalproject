@@ -1,4 +1,6 @@
-"""Offline tests (no API calls). Run:  python -m unittest discover tests"""
+"""Feature: core.
+
+Offline tests (no API calls). Run:  python -m unittest discover tests"""
 
 import unittest
 
