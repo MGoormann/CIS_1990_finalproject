@@ -108,11 +108,11 @@ def judge_outcomes(
     """Judge the given outcomes in one model call. Normally that is ALL outcomes; after a
     failure the planning agent may judge them in smaller parts (batch="part").
 
-    style="compact" (first F7 try) asks for a one-sentence reasoning and at most 2 short quotes
-    per side, because the judge's long output was the main cost.
-    style="lean" (second F7 try, the final agent) also drops the RWTH quotes: the extracted
-    outcome is used as the RWTH evidence (build_report checks it against the RWTH text).
-    "full" is the version before the F7 fix."""
+    style="compact" (the F7 fix, used by the final agent) asks for a one-sentence reasoning and
+    at most 2 short quotes per side, because the judge's long output was the main cost.
+    style="lean" (second F7 try, tried on dev and dropped, not used) also drops the RWTH quotes:
+    the extracted outcome is used as the RWTH evidence (build_report checks it against the RWTH text).
+    "full" is the version before the F7 fix (the comparison system agent_before)."""
     numbered = "\n".join(f"{i}. {o}" for i, o in enumerate(outcomes, 1))
     if style == "lean":
         return _judge_lean(outcomes, numbered, rwth_text, penn_text, max_retries, batch)

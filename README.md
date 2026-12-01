@@ -33,6 +33,16 @@ evaluation work without it.
 
 ## Run the agent (one command)
 
+Easiest: a numbered menu with every option (credit check, advocate + critic, find mode, catalog
+search, the last trace, saved results, module list, offline tests). It shows the command behind
+each option before running it.
+
+```bash
+python menu.py
+```
+
+Or the direct command:
+
 ```bash
 python run_case.py case01            # the final agent on one case from eval/cases.csv
 python run_case.py case01 --multi    # the advocate + critic variant (F3)
